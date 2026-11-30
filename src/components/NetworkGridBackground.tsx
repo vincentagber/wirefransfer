@@ -8,7 +8,7 @@ export default function NetworkGridBackground() {
     >
       {/* Subtle dot grid */}
       <div
-        className="absolute inset-0 opacity-[0.10]"
+        className="absolute inset-0 opacity-[0.18]"
         style={{
           backgroundImage:
             'radial-gradient(circle, #c8fa37 1px, transparent 1px)',
@@ -17,7 +17,7 @@ export default function NetworkGridBackground() {
       />
 
       {/* Network nodes & connections */}
-      <div className="absolute inset-0 opacity-[0.09]">
+      <div className="absolute inset-0 opacity-[0.18]">
         <svg
           width="100%"
           height="100%"
@@ -30,7 +30,7 @@ export default function NetworkGridBackground() {
           </defs>
 
           {/* Connections */}
-          <g stroke="#c8fa37" strokeWidth="0.75" fill="none">
+          <g stroke="#c8fa37" strokeWidth="1" fill="none">
             <line x1="120" y1="200" x2="340" y2="260" strokeOpacity="0.35" />
             <line x1="340" y1="260" x2="560" y2="210" strokeOpacity="0.35" />
             <line x1="560" y1="210" x2="780" y2="300" strokeOpacity="0.35" />
@@ -79,7 +79,7 @@ export default function NetworkGridBackground() {
         className="absolute inset-0 z-10"
         style={{
           background:
-            'radial-gradient(ellipse 70% 50% at 50% 30%, rgba(22, 24, 32, 0.6) 0%, rgba(22, 24, 32, 1) 70%)',
+            'radial-gradient(ellipse 72% 58% at 50% 34%, rgba(22, 24, 32, 0.12) 0%, rgba(22, 24, 32, 0.38) 58%, rgba(22, 24, 32, 0.82) 100%)',
         }}
       />
     </div>

@@ -38,14 +38,14 @@ export default function RootLayout({
       lang="en"
       className={`dark ${plusJakartaSans.variable} ${jetBrainsMono.variable}`}
     >
-        <body className="bg-[#161820] text-zinc-100 min-h-screen flex flex-col justify-between font-sans selection:bg-[#c8fa37] selection:text-[#090a0d] overflow-x-hidden">
+        <body className="bg-[#161820] text-white min-h-screen flex flex-col justify-between font-sans selection:bg-[#c8fa37] selection:text-[#161820] overflow-x-hidden">
         <NetworkGridBackground />
 
         {/* Clean Top Navigation Bar */}
         <header className="relative z-20 w-full max-w-6xl mx-auto px-5 sm:px-8 pt-6 pb-2 flex items-center justify-between gap-6">
           <Link
             href="/"
-            className="inline-flex items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c8fa37]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06070a] whitespace-nowrap shrink-0"
+            className="inline-flex items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c8fa37]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#161820] whitespace-nowrap shrink-0"
           >
             <Image
               src="/wirefransfe-logo-original.png"

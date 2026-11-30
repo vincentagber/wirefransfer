@@ -5,7 +5,7 @@
 @layer base {
   :root {
     --background: #161820;
-    --foreground: #f4f4f6;
+    --foreground: #ffffff;
   }
 
   html {
@@ -24,7 +24,7 @@
 
   ::selection {
     background-color: #c8fa37;
-    color: #090a0d;
+    color: #161820;
   }
 }
 
