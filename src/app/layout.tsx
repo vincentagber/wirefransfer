@@ -74,9 +74,7 @@ export default function RootLayout({
         {/* Quiet Footer */}
         <footer className="relative z-20 w-full px-5 py-5 text-center text-xs text-[#777982]">
           <p className="tracking-wide">
-            Wirefransfe
-            <span className="mx-2 text-zinc-700" aria-hidden="true">·</span>
-            Fast, private, expiring file delivery
+            Copyright 2026 Wirefransfe | All Right Reserved
           </p>
         </footer>
       </body>
