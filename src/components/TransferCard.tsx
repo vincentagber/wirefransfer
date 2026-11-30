@@ -522,7 +522,7 @@ export default function TransferCard() {
               onClick={handleTransfer}
               className={`w-full h-12 px-5 rounded-xl font-semibold text-[14.5px] tracking-tight flex items-center justify-center gap-2 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c8fa37] focus-visible:ring-offset-2 focus-visible:ring-offset-[#121318] whitespace-nowrap ${
                 files.length === 0
-                  ? 'bg-zinc-100 hover:bg-white active:scale-[0.99] text-[#090a0d] cursor-pointer disabled:opacity-60'
+                  ? 'bg-[#c8fa37] hover:bg-[#d4ff52] active:scale-[0.99] text-[#090a0d] shadow-cta cursor-pointer disabled:opacity-60'
                   : isBusy
                   ? 'bg-[#c8fa37]/80 text-[#090a0d] cursor-wait'
                   : 'bg-[#c8fa37] hover:bg-[#d4ff52] active:scale-[0.99] text-[#090a0d] shadow-cta cursor-pointer'

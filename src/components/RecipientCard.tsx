@@ -148,7 +148,7 @@ export default function RecipientCard({ transferId }: RecipientCardProps) {
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `WireTransfer_${transferId}.zip`;
+      a.download = `Wirefransfe_${transferId}.zip`;
       document.body.appendChild(a);
       a.click();
       window.URL.revokeObjectURL(url);
@@ -418,7 +418,7 @@ export default function RecipientCard({ transferId }: RecipientCardProps) {
                 >
                   <span>Need to send files?</span>
                   <span className="text-[#c8fa37] font-medium hover:underline underline-offset-4">
-                    Use WireTransfer
+                    Use Wirefransfe
                   </span>
                 </Link>
               </div>
