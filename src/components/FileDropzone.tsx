@@ -61,23 +61,23 @@ export default function FileDropzone({ onFilesSelected }: FileDropzoneProps) {
         onDrop={handleDrop}
         onClick={() => inputRef.current?.click()}
         aria-label="Drop files here or click to browse"
-        className={`group w-full relative flex flex-col items-center justify-center py-10 sm:py-12 px-5 rounded-2xl border border-dashed transition-all duration-150 cursor-pointer text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c8fa37]/75 focus-visible:ring-offset-2 focus-visible:ring-offset-[#121318] ${
+        className={`group w-full relative flex flex-col items-center justify-center py-10 sm:py-12 px-5 rounded-2xl border border-dashed transition-all duration-150 cursor-pointer text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c8fa37]/75 focus-visible:ring-offset-2 focus-visible:ring-offset-white ${
           isDragOver
             ? 'border-[#c8fa37] bg-[#c8fa37]/[0.07] scale-[0.995]'
-            : 'border-white/[0.14] hover:border-white/[0.28] bg-[#161820]/80 hover:bg-[#1a1c25]'
+            : 'border-[#d4d4d8] hover:border-[#a9abb2] bg-[#f7f7f8] hover:bg-white'
         }`}
       >
         <div
           className={`w-12 h-12 rounded-xl border flex items-center justify-center mb-3.5 transition-all duration-150 ${
             isDragOver
               ? 'bg-[#c8fa37]/15 border-[#c8fa37]/50 text-[#c8fa37] -translate-y-0.5'
-              : 'bg-[#1e2029] border-white/[0.1] text-[#c8fa37] group-hover:border-[#c8fa37]/40 group-hover:-translate-y-0.5'
+              : 'bg-[#161820] border-[#161820] text-[#c8fa37] group-hover:border-[#c8fa37]/70 group-hover:-translate-y-0.5'
           }`}
         >
           <Upload className="w-5 h-5 stroke-[2]" />
         </div>
 
-        <p className="text-[14.5px] font-medium text-zinc-100 leading-snug">
+        <p className="text-[14.5px] font-medium text-[#161820] leading-snug">
           {isDragOver ? (
             <span className="text-[#c8fa37] font-semibold">Release to add files</span>
           ) : (
@@ -85,15 +85,15 @@ export default function FileDropzone({ onFilesSelected }: FileDropzoneProps) {
               <span className="text-[#c8fa37] font-semibold group-hover:underline underline-offset-4">
                 Browse files
               </span>{' '}
-              <span className="text-zinc-300">or drag and drop</span>
+              <span className="text-[#555761]">or drag and drop</span>
             </>
           )}
         </p>
 
-        <p className="text-xs text-zinc-400 mt-1.5">
+        <p className="text-xs text-[#777982] mt-1.5">
           Any format
-          <span className="mx-1.5 text-zinc-600" aria-hidden="true">·</span>
-          Up to <span className="font-medium tabular-nums text-zinc-300">5 GB</span> per transfer
+          <span className="mx-1.5 text-[#b4b5ba]" aria-hidden="true">·</span>
+          Up to <span className="font-medium tabular-nums text-[#555761]">5 GB</span> per transfer
         </p>
       </button>
     </div>

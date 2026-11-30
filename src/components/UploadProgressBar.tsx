@@ -35,7 +35,7 @@ export default function UploadProgressBar({
 
   return (
     <div
-      className="w-full bg-[#181a21] border border-white/[0.09] rounded-2xl p-3.5 animate-subtle-in"
+      className="w-full bg-[#f7f7f8] border border-[#d4d4d8] rounded-2xl p-3.5 animate-subtle-in"
       aria-live="polite"
     >
       {/* Top status row */}
@@ -46,7 +46,7 @@ export default function UploadProgressBar({
           ) : (
             <Loader2 className="w-4 h-4 text-[#c8fa37] animate-spin shrink-0" aria-hidden="true" />
           )}
-          <span className="text-xs font-medium text-zinc-100 truncate">
+          <span className="text-xs font-medium text-[#161820] truncate">
             {statusText}
           </span>
         </div>
@@ -76,7 +76,7 @@ export default function UploadProgressBar({
         aria-valuenow={clamped}
         aria-valuemin={0}
         aria-valuemax={100}
-        className="w-full h-2 rounded-full bg-white/[0.07] overflow-hidden"
+        className="w-full h-2 rounded-full bg-[#d4d4d8]/60 overflow-hidden"
       >
         <div
           className="h-full w-full rounded-full bg-[#c8fa37] origin-left transition-transform duration-150 ease-out"
@@ -86,7 +86,7 @@ export default function UploadProgressBar({
 
       {/* Byte Counter Footer */}
       {totalBytes > 0 && (
-        <div className="flex items-center justify-between gap-2 mt-2 text-[11px] text-zinc-400 font-mono tabular-nums">
+        <div className="flex items-center justify-between gap-2 mt-2 text-[11px] text-[#777982] font-mono tabular-nums">
           <span>
             {formatBytes(Math.min(loadedBytes, totalBytes))} of {formatBytes(totalBytes)}
           </span>

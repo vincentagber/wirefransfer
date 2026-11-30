@@ -34,18 +34,18 @@ export default function FileItem({
   const { base, ext } = splitFileName(name);
 
   return (
-    <div className="group flex items-center justify-between gap-3 px-3 py-2.5 bg-[#181a21] hover:bg-[#1e212a] border border-white/[0.07] hover:border-white/[0.12] rounded-2xl transition-colors duration-150">
+    <div className="group flex items-center justify-between gap-3 px-3 py-2.5 bg-[#f7f7f8] hover:bg-white border border-[#d4d4d8] hover:border-[#b4b5ba] rounded-2xl transition-colors duration-150">
       <div className="flex items-center gap-3 min-w-0 flex-1">
         <FileIconBadge fileName={name} mimeType={type} />
         <div className="flex flex-col min-w-0 flex-1">
           <div
-            className="flex items-baseline min-w-0 text-[13.5px] font-medium text-zinc-100 leading-snug"
+            className="flex items-baseline min-w-0 text-[13.5px] font-medium text-[#161820] leading-snug"
             title={name}
           >
             <span className="truncate">{base}</span>
             {ext && <span className="shrink-0">{ext}</span>}
           </div>
-          <span className="font-mono tabular-nums text-[11.5px] text-zinc-400 mt-0.5 leading-tight">
+          <span className="font-mono tabular-nums text-[11.5px] text-[#777982] mt-0.5 leading-tight">
             {formatBytes(size)}
           </span>
         </div>

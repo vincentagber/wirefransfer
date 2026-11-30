@@ -38,25 +38,26 @@ export default function RootLayout({
       lang="en"
       className={`dark ${plusJakartaSans.variable} ${jetBrainsMono.variable}`}
     >
-        <body className="bg-[#161820] text-white min-h-screen flex flex-col justify-between font-sans selection:bg-[#c8fa37] selection:text-[#161820] overflow-x-hidden">
+        <body className="bg-white text-[#161820] min-h-screen flex flex-col justify-between font-sans selection:bg-[#c8fa37] selection:text-[#161820] overflow-x-hidden">
         <NetworkGridBackground />
 
         {/* Clean Top Navigation Bar */}
         <header className="relative z-20 w-full max-w-6xl mx-auto px-5 sm:px-8 pt-6 pb-2 flex items-center justify-between gap-6">
           <Link
             href="/"
-            className="inline-flex items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c8fa37]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#161820] whitespace-nowrap shrink-0"
+            className="inline-flex items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c8fa37]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-white whitespace-nowrap shrink-0"
           >
             <Image
-              src="/wirefransfe-logo-original.png"
+              src="/wirefransfe-logo-header.png"
               alt="Wirefransfe"
-              width={666}
-              height={375}
+              width={633}
+              height={121}
+              priority
               className="h-10 w-auto sm:h-12 object-contain"
             />
           </Link>
 
-          <div className="inline-flex items-center gap-2 text-xs text-zinc-300 whitespace-nowrap shrink-0">
+          <div className="inline-flex items-center gap-2 text-xs text-[#161820] whitespace-nowrap shrink-0">
             <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[#c8fa37]/25 bg-[#c8fa37]/10">
               <LockKeyhole className="h-3.5 w-3.5 text-[#c8fa37]" strokeWidth={2.2} />
             </span>
@@ -71,7 +72,7 @@ export default function RootLayout({
         </main>
 
         {/* Quiet Footer */}
-        <footer className="relative z-20 w-full px-5 py-5 text-center text-xs text-zinc-500">
+        <footer className="relative z-20 w-full px-5 py-5 text-center text-xs text-[#777982]">
           <p className="tracking-wide">
             Wirefransfe
             <span className="mx-2 text-zinc-700" aria-hidden="true">·</span>

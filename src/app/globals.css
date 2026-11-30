@@ -4,12 +4,12 @@
 
 @layer base {
   :root {
-    --background: #161820;
-    --foreground: #ffffff;
+    --background: #ffffff;
+    --foreground: #161820;
   }
 
   html {
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   body {
@@ -39,17 +39,17 @@
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(22, 24, 32, 0.18);
   border-radius: 9999px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.3);
+  background: rgba(22, 24, 32, 0.32);
 }
 
 .custom-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+  scrollbar-color: rgba(22, 24, 32, 0.18) transparent;
 }
 
 @keyframes subtleFadeIn {

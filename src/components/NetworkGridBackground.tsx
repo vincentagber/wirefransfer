@@ -3,7 +3,7 @@ import React from 'react';
 export default function NetworkGridBackground() {
   return (
     <div
-      className="fixed inset-0 pointer-events-none overflow-hidden z-0 bg-[#161820]"
+      className="fixed inset-0 pointer-events-none overflow-hidden z-0 bg-white"
       aria-hidden="true"
     >
       {/* Subtle dot grid */}
@@ -11,7 +11,7 @@ export default function NetworkGridBackground() {
         className="absolute inset-0 opacity-[0.18]"
         style={{
           backgroundImage:
-            'radial-gradient(circle, #c8fa37 1px, transparent 1px)',
+            'radial-gradient(circle, #d4d4d8 1px, transparent 1px)',
           backgroundSize: '36px 36px',
         }}
       />
@@ -74,14 +74,6 @@ export default function NetworkGridBackground() {
         </svg>
       </div>
 
-      {/* Depth vignette so content stays readable */}
-      <div
-        className="absolute inset-0 z-10"
-        style={{
-          background:
-            'radial-gradient(ellipse 72% 58% at 50% 34%, rgba(22, 24, 32, 0.12) 0%, rgba(22, 24, 32, 0.38) 58%, rgba(22, 24, 32, 0.82) 100%)',
-        }}
-      />
     </div>
   );
 }
