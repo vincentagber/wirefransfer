@@ -21,6 +21,8 @@ interface TransferSuccessProps {
   totalSize: number;
   expiresIn: string;
   hasPassword: boolean;
+  copied?: boolean;
+  onCopyLink?: (url: string) => void;
   onReset: () => void;
 }
 
@@ -30,9 +32,10 @@ export default function TransferSuccess({
   totalSize,
   expiresIn,
   hasPassword,
+  copied = false,
+  onCopyLink,
   onReset,
 }: TransferSuccessProps) {
-  const [copied, setCopied] = useState(false);
   const [showQr, setShowQr] = useState(false);
 
   const transferUrl =
@@ -40,14 +43,8 @@ export default function TransferSuccess({
       ? `${window.location.origin}/transfer/${transferId}`
       : `/transfer/${transferId}`;
 
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(transferUrl);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
-    } catch (err) {
-      console.error('Failed to copy link', err);
-    }
+  const handleCopyClick = () => {
+    onCopyLink?.(transferUrl);
   };
 
   return (
@@ -74,8 +71,7 @@ export default function TransferSuccess({
         </span>
         <button
           type="button"
-          onClick={handleCopy}
-          aria-live="polite"
+          onClick={handleCopyClick}
           className={`h-9 inline-flex items-center gap-1.5 px-3.5 rounded-lg text-xs font-semibold transition-all duration-150 flex-shrink-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c8fa37] ${
             copied
               ? 'bg-[#c8fa37] text-[#090a0d]'
@@ -90,13 +86,13 @@ export default function TransferSuccess({
           ) : (
             <>
               <Copy className="w-3.5 h-3.5" />
-              <span>Copy link</span>
+              <span>Copy Link</span>
             </>
           )}
         </button>
       </div>
 
-      {/* Unified Summary Strip (single container, hairline dividers, no nested cards) */}
+      {/* Unified Summary Strip */}
       <div className="w-full grid grid-cols-3 divide-x divide-white/[0.08] bg-[#181a21] border border-white/[0.08] rounded-xl py-3 mb-4">
         <div className="px-2 flex flex-col items-center min-w-0">
           <span className="text-[11px] font-medium text-zinc-400 mb-1 inline-flex items-center gap-1">

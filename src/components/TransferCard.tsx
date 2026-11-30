@@ -12,6 +12,7 @@ import {
   X,
   Upload,
   Lock,
+  CheckCircle2,
 } from 'lucide-react';
 import FileList from './FileList';
 import FileDropzone from './FileDropzone';
@@ -20,6 +21,7 @@ import UploadProgressBar from './UploadProgressBar';
 import { FileItemMeta, ExpiryOption } from '@/lib/types';
 import { formatBytes, formatExpiryLabel } from '@/lib/formatters';
 import { validateTransferFiles } from '@/lib/file-utils';
+import { copyTextToClipboard } from '@/lib/clipboard';
 import {
   readFileAsBase64WithProgress,
   uploadTransferWithProgress,
@@ -78,13 +80,19 @@ export default function TransferCard() {
   const [createdTransferId, setCreatedTransferId] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isCardDragOver, setIsCardDragOver] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
+  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     return () => {
       abortControllerRef.current?.abort();
+      if (toastTimerRef.current) {
+        clearTimeout(toastTimerRef.current);
+      }
     };
   }, []);
 
@@ -259,13 +267,36 @@ export default function TransferCard() {
     }
   };
 
+  const handleCopyLink = async (url: string) => {
+    const ok = await copyTextToClipboard(url);
+    if (toastTimerRef.current) {
+      clearTimeout(toastTimerRef.current);
+    }
+
+    if (ok) {
+      setCopiedLink(true);
+      setToastMessage('Share link copied to clipboard');
+      toastTimerRef.current = setTimeout(() => {
+        setCopiedLink(false);
+        setToastMessage(null);
+      }, 2800);
+    } else {
+      setErrorMessage('Could not copy link automatically. Please select and copy it manually.');
+    }
+  };
+
   const handleReset = () => {
     abortControllerRef.current?.abort();
+    if (toastTimerRef.current) {
+      clearTimeout(toastTimerRef.current);
+    }
     setFiles([]);
     setPassword('');
     setShowPassword(false);
     setCreatedTransferId(null);
     setErrorMessage(null);
+    setCopiedLink(false);
+    setToastMessage(null);
     setUploadProgress(INITIAL_PROGRESS);
   };
 
@@ -313,6 +344,8 @@ export default function TransferCard() {
             totalSize={totalSize}
             expiresIn={formatExpiryLabel(expiresIn)}
             hasPassword={!!password.trim()}
+            copied={copiedLink}
+            onCopyLink={handleCopyLink}
             onReset={handleReset}
           />
         ) : (
@@ -514,6 +547,31 @@ export default function TransferCard() {
           </div>
         )}
       </section>
+
+      {/* Clipboard Copy Toast Notification */}
+      {toastMessage && (
+        <div className="fixed bottom-12 inset-x-0 z-50 flex justify-center px-4 pointer-events-none">
+          <div
+            role="status"
+            aria-live="polite"
+            className="pointer-events-auto flex items-center gap-2.5 pl-3.5 pr-2.5 py-2.5 bg-[#161820] border border-[#c8fa37]/40 rounded-xl shadow-card text-xs font-medium text-zinc-100 whitespace-nowrap animate-subtle-in"
+          >
+            <CheckCircle2 className="w-4 h-4 text-[#c8fa37] shrink-0" aria-hidden="true" />
+            <span>{toastMessage}</span>
+            <button
+              type="button"
+              onClick={() => {
+                if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+                setToastMessage(null);
+              }}
+              aria-label="Dismiss notification"
+              className="w-6 h-6 flex items-center justify-center rounded-md text-zinc-400 hover:text-white hover:bg-white/[0.08] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c8fa37]/70"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
