@@ -1,15 +1,27 @@
 import type { Metadata } from 'next';
+import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import BackgroundEarth from '@/components/BackgroundEarth';
 import Link from 'next/link';
-import { Send, ShieldCheck, Zap } from 'lucide-react';
+import { Zap } from 'lucide-react';
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-plus-jakarta',
+  display: 'swap',
+});
+
+const jetBrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-jetbrains-mono',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
-  title: 'WireTransfer — Simple, Fast & Secure File Sharing',
-  description: 'Share files seamlessly up to 5GB with password protection and custom expiration times.',
-  icons: {
-    icon: '/favicon.ico',
-  },
+  title: 'WireTransfer — Fast & Secure Ephemeral File Sharing',
+  description: 'Share files seamlessly up to 5GB with optional password protection and custom expiration times.',
 };
 
 export default function RootLayout({
@@ -18,44 +30,46 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body className="bg-[#06070a] text-slate-100 min-h-screen flex flex-col justify-between selection:bg-[#c8fa37] selection:text-black">
+    <html
+      lang="en"
+      className={`dark ${plusJakartaSans.variable} ${jetBrainsMono.variable}`}
+    >
+      <body className="bg-[#06070a] text-zinc-100 min-h-screen flex flex-col justify-between font-sans selection:bg-[#c8fa37] selection:text-[#090a0d] overflow-x-hidden">
         <BackgroundEarth />
 
-        {/* Top Floating Navbar */}
-        <header className="relative z-20 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-2 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="w-8 h-8 rounded-xl bg-[#1d1f27] border border-[#2e313d] group-hover:border-[#c8fa37]/60 flex items-center justify-center transition-colors shadow-sm">
-              <Zap className="w-4 h-4 text-[#c8fa37] fill-[#c8fa37]/20" />
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-base font-bold tracking-tight text-white group-hover:text-neutral-200 transition-colors">
-                WireTransfer
-              </span>
-              <span className="hidden sm:inline-block text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-[#c8fa37]/15 text-[#c8fa37] border border-[#c8fa37]/30">
-                v1.0
-              </span>
-            </div>
+        {/* Clean Top Navigation Bar */}
+        <header className="relative z-20 w-full max-w-6xl mx-auto px-5 sm:px-8 pt-6 pb-2 flex items-center justify-between gap-6">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2.5 group rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c8fa37]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06070a] whitespace-nowrap shrink-0"
+          >
+            <span className="w-8 h-8 rounded-[10px] bg-[#161820] border border-white/[0.1] group-hover:border-[#c8fa37]/50 flex items-center justify-center transition-colors duration-150">
+              <Zap className="w-4 h-4 text-[#c8fa37]" />
+            </span>
+            <span className="text-[15px] font-semibold tracking-tight text-white group-hover:text-zinc-200 transition-colors duration-150">
+              WireTransfer
+            </span>
           </Link>
 
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1.5 text-xs text-neutral-400 bg-[#16171e]/80 border border-[#272933] px-3 py-1.5 rounded-full backdrop-blur-md">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#c8fa37]" />
-              <span className="hidden sm:inline">End-to-End Encrypted</span>
-              <span className="sm:hidden">Encrypted</span>
-            </div>
-          </div>
+          <p className="text-xs text-zinc-400 tracking-wide whitespace-nowrap shrink-0">
+            <span className="hidden sm:inline">Encrypted transfer</span>
+            <span className="sm:hidden">Encrypted</span>
+            <span className="mx-2 text-zinc-600" aria-hidden="true">·</span>
+            <span className="font-medium tabular-nums text-zinc-300">5 GB max</span>
+          </p>
         </header>
 
-        {/* Main Content View */}
-        <main className="relative z-10 flex-1 flex items-center justify-center p-3 sm:p-6 md:p-8">
+        {/* Main Content Area */}
+        <main className="relative z-10 flex-1 flex items-center justify-center px-4 sm:px-6 py-4 sm:py-8">
           {children}
         </main>
 
-        {/* Footer */}
-        <footer className="relative z-20 w-full py-4 text-center text-xs text-neutral-500">
-          <p>
-            WireTransfer • Fast, secure & ephemeral file transfer up to 5GB
+        {/* Quiet Footer */}
+        <footer className="relative z-20 w-full px-5 py-5 text-center text-xs text-zinc-500">
+          <p className="tracking-wide">
+            WireTransfer
+            <span className="mx-2 text-zinc-700" aria-hidden="true">·</span>
+            Fast, private, expiring file delivery
           </p>
         </footer>
       </body>

@@ -9,32 +9,30 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: '#090a0f',
-        foreground: '#ffffff',
+        background: '#06070a',
+        foreground: '#f4f4f6',
         accent: {
           DEFAULT: '#c8fa37',
-          hover: '#d7ff4f',
+          hover: '#d4ff52',
           dark: '#a8d925',
-          glow: 'rgba(200, 250, 55, 0.35)',
         },
-        card: {
-          bg: '#14151a',
-          surface: '#1b1c22',
-          surfaceHover: '#23242b',
-          border: '#272930',
-          borderLight: '#353742',
+        surface: {
+          card: '#121318',
+          elevated: '#181a21',
+          hover: '#1f222b',
+          border: 'rgba(255, 255, 255, 0.08)',
         },
       },
       fontFamily: {
-        sans: ['var(--font-inter)', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['var(--font-plus-jakarta)', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['var(--font-jetbrains-mono)', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       boxShadow: {
-        'card-glow': '0 20px 50px rgba(0, 0, 0, 0.8), 0 0 40px rgba(200, 250, 55, 0.05)',
-        'btn-glow': '0 0 25px rgba(200, 250, 55, 0.45)',
+        card: '0 24px 64px -16px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.06)',
+        cta: '0 1px 2px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45)',
       },
       borderRadius: {
         '3xl': '24px',
-        '4xl': '28px',
       },
     },
   },

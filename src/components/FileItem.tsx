@@ -1,6 +1,6 @@
 import React from 'react';
 import FileIconBadge from './FileIconBadge';
-import { formatBytes, truncateFileName } from '@/lib/formatters';
+import { formatBytes } from '@/lib/formatters';
 import { X } from 'lucide-react';
 
 interface FileItemProps {
@@ -12,6 +12,17 @@ interface FileItemProps {
   canRemove?: boolean;
 }
 
+function splitFileName(fileName: string): { base: string; ext: string } {
+  const dotIndex = fileName.lastIndexOf('.');
+  if (dotIndex <= 0 || dotIndex < fileName.length - 8) {
+    return { base: fileName, ext: '' };
+  }
+  return {
+    base: fileName.slice(0, dotIndex),
+    ext: fileName.slice(dotIndex),
+  };
+}
+
 export default function FileItem({
   id,
   name,
@@ -20,18 +31,21 @@ export default function FileItem({
   onRemove,
   canRemove = true,
 }: FileItemProps) {
+  const { base, ext } = splitFileName(name);
+
   return (
-    <div className="group relative flex items-center justify-between p-3 bg-[#18191f] hover:bg-[#1f2027] border border-[#262832] rounded-[18px] transition-all duration-150">
-      <div className="flex items-center gap-3.5 min-w-0 flex-1">
+    <div className="group flex items-center justify-between gap-3 px-3 py-2.5 bg-[#181a21] hover:bg-[#1e212a] border border-white/[0.07] hover:border-white/[0.12] rounded-2xl transition-colors duration-150">
+      <div className="flex items-center gap-3 min-w-0 flex-1">
         <FileIconBadge fileName={name} mimeType={type} />
         <div className="flex flex-col min-w-0 flex-1">
-          <span
-            className="text-[13.5px] font-medium text-neutral-100 truncate select-none leading-tight"
+          <div
+            className="flex items-baseline min-w-0 text-[13.5px] font-medium text-zinc-100 leading-snug"
             title={name}
           >
-            {truncateFileName(name, 36)}
-          </span>
-          <span className="text-[12px] text-neutral-500 font-normal tracking-tight mt-1 select-none">
+            <span className="truncate">{base}</span>
+            {ext && <span className="shrink-0">{ext}</span>}
+          </div>
+          <span className="font-mono tabular-nums text-[11.5px] text-zinc-400 mt-0.5 leading-tight">
             {formatBytes(size)}
           </span>
         </div>
@@ -45,9 +59,9 @@ export default function FileItem({
             onRemove(id);
           }}
           aria-label={`Remove ${name}`}
-          className="w-7 h-7 flex items-center justify-center rounded-lg text-neutral-500 hover:text-neutral-300 transition-colors duration-150 flex-shrink-0"
+          className="w-10 h-10 sm:w-9 sm:h-9 flex items-center justify-center rounded-xl text-zinc-400 hover:text-rose-300 hover:bg-rose-500/10 active:scale-95 transition-all duration-150 flex-shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c8fa37]/70"
         >
-          <X className="w-4 h-4 stroke-[1.8]" />
+          <X className="w-4 h-4 stroke-[2]" />
         </button>
       )}
     </div>

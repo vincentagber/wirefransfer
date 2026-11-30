@@ -1,14 +1,14 @@
 import React from 'react';
 import { getFileTypeInfo } from '@/lib/file-utils';
-import { 
-  FileSpreadsheet, 
-  FileText, 
-  FileCode, 
-  FileArchive, 
-  FileAudio, 
-  FileVideo, 
-  FileImage, 
-  File as FileGeneric 
+import {
+  FileSpreadsheet,
+  FileText,
+  FileCode,
+  FileArchive,
+  FileAudio,
+  FileVideo,
+  FileImage,
+  File as FileGeneric,
 } from 'lucide-react';
 
 interface FileIconBadgeProps {
@@ -17,49 +17,104 @@ interface FileIconBadgeProps {
   className?: string;
 }
 
-export default function FileIconBadge({ fileName, mimeType = '', className = '' }: FileIconBadgeProps) {
+const ACCENT_MAP: Record<string, { tint: string; strip: string; icon: string }> = {
+  sheet: {
+    tint: 'bg-emerald-500/[0.08] border-emerald-500/20',
+    strip: 'bg-emerald-600/90 text-white',
+    icon: 'text-emerald-400',
+  },
+  pdf: {
+    tint: 'bg-rose-500/[0.08] border-rose-500/20',
+    strip: 'bg-rose-600/90 text-white',
+    icon: 'text-rose-400',
+  },
+  doc: {
+    tint: 'bg-sky-500/[0.08] border-sky-500/20',
+    strip: 'bg-sky-600/90 text-white',
+    icon: 'text-sky-400',
+  },
+  vector: {
+    tint: 'bg-zinc-500/[0.1] border-white/[0.12]',
+    strip: 'bg-zinc-600 text-zinc-100',
+    icon: 'text-zinc-300',
+  },
+  image: {
+    tint: 'bg-amber-500/[0.08] border-amber-500/20',
+    strip: 'bg-amber-600/90 text-white',
+    icon: 'text-amber-400',
+  },
+  archive: {
+    tint: 'bg-violet-500/[0.08] border-violet-500/20',
+    strip: 'bg-violet-600/90 text-white',
+    icon: 'text-violet-400',
+  },
+  audio: {
+    tint: 'bg-indigo-500/[0.08] border-indigo-500/20',
+    strip: 'bg-indigo-600/90 text-white',
+    icon: 'text-indigo-400',
+  },
+  video: {
+    tint: 'bg-pink-500/[0.08] border-pink-500/20',
+    strip: 'bg-pink-600/90 text-white',
+    icon: 'text-pink-400',
+  },
+  code: {
+    tint: 'bg-cyan-500/[0.08] border-cyan-500/20',
+    strip: 'bg-cyan-600/90 text-white',
+    icon: 'text-cyan-400',
+  },
+  default: {
+    tint: 'bg-white/[0.04] border-white/[0.1]',
+    strip: 'bg-zinc-700 text-zinc-200',
+    icon: 'text-zinc-400',
+  },
+};
+
+export default function FileIconBadge({
+  fileName,
+  mimeType = '',
+  className = '',
+}: FileIconBadgeProps) {
   const typeInfo = getFileTypeInfo(fileName, mimeType);
+  const palette = ACCENT_MAP[typeInfo.iconType] || ACCENT_MAP.default;
 
   const renderIcon = () => {
-    const iconProps = { className: 'w-4 h-4 text-neutral-300' };
-
+    const iconClass = `w-[15px] h-[15px] stroke-[1.9] ${palette.icon}`;
     switch (typeInfo.iconType) {
       case 'sheet':
-        return <FileSpreadsheet {...iconProps} className="w-4 h-4 text-emerald-400" />;
+        return <FileSpreadsheet className={iconClass} />;
       case 'pdf':
-        return <FileText {...iconProps} className="w-4 h-4 text-rose-400" />;
       case 'doc':
-        return <FileText {...iconProps} className="w-4 h-4 text-blue-400" />;
+        return <FileText className={iconClass} />;
       case 'vector':
       case 'image':
-        return <FileImage {...iconProps} className="w-4 h-4 text-neutral-300" />;
+        return <FileImage className={iconClass} />;
       case 'archive':
-        return <FileArchive {...iconProps} className="w-4 h-4 text-purple-400" />;
+        return <FileArchive className={iconClass} />;
       case 'audio':
-        return <FileAudio {...iconProps} className="w-4 h-4 text-violet-400" />;
+        return <FileAudio className={iconClass} />;
       case 'video':
-        return <FileVideo {...iconProps} className="w-4 h-4 text-pink-400" />;
+        return <FileVideo className={iconClass} />;
       case 'code':
-        return <FileCode {...iconProps} className="w-4 h-4 text-cyan-400" />;
+        return <FileCode className={iconClass} />;
       default:
-        return <FileGeneric {...iconProps} className="w-4 h-4 text-neutral-400" />;
+        return <FileGeneric className={iconClass} />;
     }
   };
 
   return (
     <div
-      className={`relative w-10 h-10 rounded-xl bg-[#22242c] border border-white/10 flex flex-col items-center justify-center flex-shrink-0 shadow-sm group overflow-hidden ${className}`}
+      aria-hidden="true"
+      className={`relative w-10 h-10 rounded-[11px] border flex flex-col items-center justify-between flex-shrink-0 overflow-hidden ${palette.tint} ${className}`}
     >
-      <div className="pt-0.5 pb-2">{renderIcon()}</div>
-
-      {/* Extension badge pill at bottom */}
+      <div className="flex-1 flex items-center justify-center pt-0.5">
+        {renderIcon()}
+      </div>
       <div
-        className={`absolute bottom-0 inset-x-0 h-3.5 ${typeInfo.badgeBg} flex items-center justify-center`}
+        className={`w-full h-[14px] flex items-center justify-center ${palette.strip}`}
       >
-        <span
-          className={`text-[8px] font-bold tracking-tight uppercase leading-none ${typeInfo.badgeTextColor}`}
-        >
-          {typeInfo.badgeLabel}
+        <span className="font-mono text-[8.5px] font-semibold tracking-wider leading-none uppercase">
+          {typeInfo.badgeLabel.slice(0, 4)}
         </span>
       </div>
     </div>

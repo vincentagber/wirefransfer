@@ -8,9 +8,8 @@ interface TransferPageProps {
 
 export default function TransferPage({ params }: TransferPageProps) {
   return (
-    <div className="w-full flex items-center justify-center py-6 sm:py-10">
+    <div className="w-full flex items-center justify-center py-2 sm:py-4">
       <RecipientCard transferId={params.id} />
     </div>
   );
 }
-

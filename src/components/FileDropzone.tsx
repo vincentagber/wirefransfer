@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
-import { Upload, Plus, FileUp, Sparkles, FolderUp } from 'lucide-react';
+import { Upload } from 'lucide-react';
 
 interface FileDropzoneProps {
   onFilesSelected: (files: FileList | File[]) => void;
@@ -11,7 +11,6 @@ interface FileDropzoneProps {
 export default function FileDropzone({ onFilesSelected }: FileDropzoneProps) {
   const [isDragOver, setIsDragOver] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
-  const folderInputRef = useRef<HTMLInputElement>(null);
 
   const handleDragOver = (e: React.DragEvent) => {
     e.preventDefault();
@@ -22,6 +21,7 @@ export default function FileDropzone({ onFilesSelected }: FileDropzoneProps) {
   const handleDragLeave = (e: React.DragEvent) => {
     e.preventDefault();
     e.stopPropagation();
+    if (e.currentTarget.contains(e.relatedTarget as Node)) return;
     setIsDragOver(false);
   };
 
@@ -43,50 +43,59 @@ export default function FileDropzone({ onFilesSelected }: FileDropzoneProps) {
   };
 
   return (
-    <div
-      onDragOver={handleDragOver}
-      onDragLeave={handleDragLeave}
-      onDrop={handleDrop}
-      onClick={() => inputRef.current?.click()}
-      className={`group relative flex flex-col items-center justify-center py-11 px-6 rounded-[22px] border transition-all duration-300 cursor-pointer overflow-hidden select-none ${
-        isDragOver
-          ? 'border-[#c5fb36] bg-[#c5fb36]/[0.08] scale-[0.99] shadow-[0_0_40px_rgba(197,251,54,0.25)]'
-          : 'border-white/[0.09] hover:border-white/20 bg-gradient-to-b from-[#181920]/90 to-[#14151b]/90 hover:from-[#1c1d26] hover:to-[#171821]'
-      }`}
-    >
+    <div className="w-full">
       <input
         ref={inputRef}
         type="file"
         multiple
         onChange={handleInputChange}
         className="hidden"
+        tabIndex={-1}
+        aria-hidden="true"
       />
 
-      {/* Subtle Background Radial Glow on Hover */}
-      <div className="absolute inset-0 bg-radial-glow opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-
-      {/* Upload Icon Disc */}
-      <div className="relative mb-4">
-        {/* Animated outer ring on dragover */}
+      <button
+        type="button"
+        onDragOver={handleDragOver}
+        onDragLeave={handleDragLeave}
+        onDrop={handleDrop}
+        onClick={() => inputRef.current?.click()}
+        aria-label="Drop files here or click to browse"
+        className={`group w-full relative flex flex-col items-center justify-center py-10 sm:py-12 px-5 rounded-2xl border border-dashed transition-all duration-150 cursor-pointer text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c8fa37]/75 focus-visible:ring-offset-2 focus-visible:ring-offset-[#121318] ${
+          isDragOver
+            ? 'border-[#c8fa37] bg-[#c8fa37]/[0.07] scale-[0.995]'
+            : 'border-white/[0.14] hover:border-white/[0.28] bg-[#161820]/80 hover:bg-[#1a1c25]'
+        }`}
+      >
         <div
-          className={`absolute -inset-2 rounded-full border border-[#c5fb36]/40 transition-all duration-300 ${
-            isDragOver ? 'scale-110 opacity-100 animate-pulse' : 'scale-90 opacity-0 group-hover:opacity-40 group-hover:scale-105'
+          className={`w-12 h-12 rounded-xl border flex items-center justify-center mb-3.5 transition-all duration-150 ${
+            isDragOver
+              ? 'bg-[#c8fa37]/15 border-[#c8fa37]/50 text-[#c8fa37] -translate-y-0.5'
+              : 'bg-[#1e2029] border-white/[0.1] text-[#c8fa37] group-hover:border-[#c8fa37]/40 group-hover:-translate-y-0.5'
           }`}
-        />
-        <div className="w-14 h-14 rounded-2xl bg-gradient-to-b from-[#252732] to-[#1c1e27] border border-white/10 flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:scale-105 group-hover:border-[#c5fb36]/50">
-          <Upload className="w-6 h-6 text-[#c5fb36] transition-transform duration-300 group-hover:-translate-y-0.5" />
+        >
+          <Upload className="w-5 h-5 stroke-[2]" />
         </div>
-      </div>
 
-      {/* Title & Instructions */}
-      <div className="text-center space-y-1 z-10">
-        <p className="text-[14.5px] font-medium text-neutral-200 group-hover:text-white transition-colors">
-          <span className="text-[#c5fb36] font-semibold hover:underline underline-offset-4">Click to upload</span> or drag and drop
+        <p className="text-[14.5px] font-medium text-zinc-100 leading-snug">
+          {isDragOver ? (
+            <span className="text-[#c8fa37] font-semibold">Release to add files</span>
+          ) : (
+            <>
+              <span className="text-[#c8fa37] font-semibold group-hover:underline underline-offset-4">
+                Browse files
+              </span>{' '}
+              <span className="text-zinc-300">or drag and drop</span>
+            </>
+          )}
         </p>
-        <p className="text-[12px] text-neutral-400 font-normal">
-          Any file type up to 5GB • Fast, direct & secure
+
+        <p className="text-xs text-zinc-400 mt-1.5">
+          Any format
+          <span className="mx-1.5 text-zinc-600" aria-hidden="true">·</span>
+          Up to <span className="font-medium tabular-nums text-zinc-300">5 GB</span> per transfer
         </p>
-      </div>
+      </button>
     </div>
   );
 }
