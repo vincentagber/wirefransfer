@@ -3,9 +3,14 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, Check, Crown, Loader2 } from 'lucide-react';
+import { ArrowLeft, Check, Crown, CreditCard, Loader2, Wallet } from 'lucide-react';
 import { formatBytes } from '@/lib/formatters';
-import { PLANS } from '@/lib/plans';
+import type { BachsCurrencyCode } from '@/lib/currencies';
+import {
+  BACHS_CURRENCIES,
+  DEFAULT_RECURRING_CURRENCY,
+} from '@/lib/currencies';
+import { PLANS, getOneTimePrice } from '@/lib/plans';
 
 interface PlansClientProps {
   email: string | null;
@@ -23,8 +28,11 @@ export default function PlansClient({
   const [errorMessage, setErrorMessage] = useState<string | null>(
     billingError ? 'We could not load your plan. Please refresh and try again.' : null
   );
+  const [oneTimeCurrency, setOneTimeCurrency] = useState<BachsCurrencyCode>(DEFAULT_RECURRING_CURRENCY);
+  const proPlan = PLANS.pro;
+  const oneTimePrice = getOneTimePrice(proPlan, oneTimeCurrency);
 
-  const startCheckout = async () => {
+  const startCheckout = async (type: 'subscription' | 'one_time', currency: BachsCurrencyCode) => {
     if (!email) {
       router.push('/login?next=%2Fplans');
       return;
@@ -164,7 +172,7 @@ export default function PlansClient({
 
           <button
             type="button"
-            onClick={startCheckout}
+            onClick={() => startCheckout('subscription', 'USD')}
             disabled={isStartingCheckout || billingError || currentPlan === 'pro'}
             className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#059669] px-4 text-sm font-semibold text-white shadow-cta transition-colors hover:bg-[#047857] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-55"
           >
@@ -176,7 +184,10 @@ export default function PlansClient({
             ) : currentPlan === 'pro' ? (
               'Pro plan active'
             ) : (
-              'Choose Pro'
+              <>
+                <CreditCard className="h-4 w-4" aria-hidden="true" />
+                'Choose Pro (USD)'
+              </>
             )}
           </button>
           <p className="mt-3 text-center text-[11px] leading-relaxed text-[#777982]">
@@ -184,6 +195,66 @@ export default function PlansClient({
           </p>
         </section>
       </div>
+
+      <section
+        aria-labelledby="one-time-title"
+        className="mx-auto mb-8 max-w-[740px] rounded-2xl border border-[#d4d4d8] bg-[#f7f7f8] p-5 sm:p-6"
+      >
+        <div className="flex items-center justify-between gap-3 mb-4">
+          <h3 id="one-time-title" className="text-sm font-semibold uppercase tracking-[0.12em] text-[#047857]">
+            One-time payment (local currency)
+          </h3>
+          <p className="text-xs text-[#777982]">
+            Pay once in your local currency. Cards, bank transfers &amp; mobile money.
+          </p>
+        </div>
+
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+          <label htmlFor="one-time-currency" className="text-xs font-medium text-[#555761]">
+            Currency
+          </label>
+          <select
+            id="one-time-currency"
+            value={oneTimeCurrency}
+            onChange={(e) => setOneTimeCurrency(e.target.value as BachsCurrencyCode)}
+            className="rounded-xl border border-[#d4d4d8] bg-white px-3 py-2 text-sm text-[#161820] focus:outline-none focus:ring-2 focus:ring-[#059669]"
+          >
+            {Object.values(BACHS_CURRENCIES).map((c) => (
+              <option key={c.code} value={c.code}>
+                {c.flag} {c.code} — {c.country}
+              </option>
+            ))}
+          </select>
+          {oneTimePrice && (
+            <span className="text-sm font-semibold text-[#161820]">
+              {oneTimePrice.symbol}{oneTimePrice.amount.toLocaleString()} one-time
+            </span>
+          )}
+        </div>
+
+        <button
+          type="button"
+          onClick={() => startCheckout('one_time', oneTimeCurrency)}
+          disabled={
+            isStartingCheckout ||
+            billingError ||
+            currentPlan === 'pro' ||
+            !oneTimePrice
+          }
+          className="inline-flex h-10 w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-[#059669]/45 bg-white px-4 text-sm font-semibold text-[#047857] transition-colors hover:bg-[#059669]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] disabled:cursor-not-allowed disabled:opacity-55"
+        >
+          <Wallet className="h-4 w-4" aria-hidden="true" />
+          {isStartingCheckout ? (
+            'Processing…'
+          ) : (
+            `Pay ${oneTimePrice ? oneTimePrice.symbol + oneTimePrice.amount.toLocaleString() : '—'} once`
+          )}
+        </button>
+        <p className="mt-2 text-[11px] leading-relaxed text-[#777982]">
+          One-time payments are not recurring subscriptions. Recurring billing is available in USD
+          through Bachs; local-currency recurring requires Bachs to enable it for your account.
+        </p>
+      </section>
 
       <p className="mx-auto mt-6 max-w-[700px] text-center text-xs leading-relaxed text-[#777982]">
         Pro access starts after Bachs confirms your subscription. You can close checkout without
