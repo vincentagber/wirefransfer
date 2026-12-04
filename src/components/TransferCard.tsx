@@ -435,9 +435,9 @@ export default function TransferCard() {
             {/* Header */}
             <div className="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-[#d4d4d8]/70">
               <div className="min-w-0">
-                <h1 className="text-[19px] sm:text-[21px] font-semibold tracking-tight text-[#161820] leading-tight truncate">
+                <h2 className="text-[19px] sm:text-[21px] font-semibold tracking-tight text-[#161820] leading-tight truncate">
                   Transfer files
-                </h1>
+                </h2>
               </div>
 
               <div className="flex items-center gap-2 flex-shrink-0">

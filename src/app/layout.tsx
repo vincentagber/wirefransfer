@@ -74,6 +74,21 @@ export default function RootLayout({
             </span>
           </Link>
 
+          <nav
+            aria-label="Primary navigation"
+            className="hidden items-center gap-6 text-sm font-medium text-[#555761] md:flex"
+          >
+            <Link href="/#features" className="transition-colors hover:text-[#047857]">
+              Features
+            </Link>
+            <Link href="/#how-it-works" className="transition-colors hover:text-[#047857]">
+              How it works
+            </Link>
+            <Link href="/plans" className="transition-colors hover:text-[#047857]">
+              Plans
+            </Link>
+          </nav>
+
           <div className="inline-flex items-center gap-2 text-xs text-[#161820] whitespace-nowrap shrink-0">
             <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[#059669]/25 bg-[#059669]/10">
               <LockKeyhole className="h-3.5 w-3.5 text-[#047857]" strokeWidth={2.2} />
@@ -94,8 +109,79 @@ export default function RootLayout({
             className="pointer-events-none absolute inset-0 opacity-70 [background-image:linear-gradient(to_right,rgba(148,163,184,0.09)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,0.09)_1px,transparent_1px)] [background-size:36px_36px]"
           />
           <div className="relative mx-auto max-w-6xl">
-            <p className="border-b border-white/10 pb-5 text-center text-xs tracking-wide text-slate-400 sm:text-left">
-              Copyright 2026 WireTransfer | All Rights Reserved
+            <div className="grid gap-10 border-b border-white/10 pb-9 md:grid-cols-[minmax(0,1.15fr)_2fr]">
+              <div className="max-w-sm">
+                <Link
+                  href="/"
+                  className="inline-flex rounded-lg text-xl font-bold tracking-tight text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981]"
+                >
+                  Wire<span className="text-[#34d399]">Transfer</span>
+                </Link>
+                <p className="mt-3 max-w-xs text-sm leading-relaxed text-slate-400">
+                  A simpler way to send large files and finish the handoff.
+                </p>
+              </div>
+              <nav aria-label="Footer navigation">
+                <div className="grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-3">
+                  <div>
+                    <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-white">
+                      Product
+                    </h2>
+                    <ul className="mt-4 space-y-3 text-sm text-slate-400">
+                      <li>
+                        <Link className="transition-colors hover:text-white" href="/#send-files">
+                          Send files
+                        </Link>
+                      </li>
+                      <li>
+                        <Link className="transition-colors hover:text-white" href="/#how-it-works">
+                          How it works
+                        </Link>
+                      </li>
+                      <li>
+                        <Link className="transition-colors hover:text-white" href="/#features">
+                          Features
+                        </Link>
+                      </li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-white">
+                      Plans
+                    </h2>
+                    <ul className="mt-4 space-y-3 text-sm text-slate-400">
+                      <li>
+                        <Link className="transition-colors hover:text-white" href="/plans">
+                          Free and Pro
+                        </Link>
+                      </li>
+                      <li>
+                        <Link
+                          className="transition-colors hover:text-white"
+                          href="/#supported-payments"
+                        >
+                          Payment countries
+                        </Link>
+                      </li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-white">
+                      Account
+                    </h2>
+                    <ul className="mt-4 space-y-3 text-sm text-slate-400">
+                      <li>
+                        <Link className="transition-colors hover:text-white" href="/login">
+                          Sign in
+                        </Link>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </nav>
+            </div>
+            <p className="border-b border-white/10 py-5 text-center text-xs tracking-wide text-slate-400 sm:text-left">
+              © 2026 WireTransfer. All rights reserved.
             </p>
             <Link
               href="/"
