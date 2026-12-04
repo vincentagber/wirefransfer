@@ -44,7 +44,7 @@ export default function PlansClient({
       const response = await fetch('/api/billing/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ plan: 'pro' }),
+        body: JSON.stringify({ plan: 'pro', type, currency }),
       });
       const data: { checkoutUrl?: string; error?: string } = await response.json();
       if (!response.ok || !data.checkoutUrl) {
@@ -209,31 +209,53 @@ export default function PlansClient({
               Pay once in your local currency. Cards, bank transfers &amp; mobile money.
             </p>
           </div>
-          <div className="flex flex-col items-end gap-1">
-            <span className="text-[13px] font-semibold text-[#161820]">
-              {oneTimePrice?.symbol ?? '$'}{oneTimePrice?.amount?.toLocaleString() ?? '10'}
+          <div
+            aria-live="polite"
+            className="flex shrink-0 flex-col items-start gap-0.5 sm:items-end"
+          >
+            <span className="text-2xl font-semibold tabular-nums tracking-tight text-[#161820]">
+              {oneTimePrice
+                ? `${oneTimePrice.symbol}${oneTimePrice.amount.toLocaleString()}`
+                : '—'}
             </span>
-            <span className="text-[11px] text-[#777982]">one-time</span>
+            <span className="text-[11px] text-[#777982]">
+              {oneTimeCurrency} · one-time
+            </span>
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-          <div className="flex items-center gap-2 w-full sm:w-auto">
-            <label htmlFor="one-time-currency" className="text-xs font-medium text-[#555761]">
-              Currency
-            </label>
-            <select
-              id="one-time-currency"
-              value={oneTimeCurrency}
-              onChange={(e) => setOneTimeCurrency(e.target.value as BachsCurrencyCode)}
-              className="ml-auto rounded-xl border border-[#d4d4d8] bg-[#f7f7f8] px-3 py-2.5 text-sm text-[#161820] focus:outline-none focus:ring-2 focus:ring-[#059669]/50 sm:w-[220px]"
-            >
-              {Object.values(BACHS_CURRENCIES).map((c) => (
-                <option key={c.code} value={c.code}>
-                  {c.flag} {c.code} — {c.country}
-                </option>
-              ))}
-            </select>
+        <div className="min-w-0">
+          <p className="mb-2 text-xs font-medium text-[#555761]">Currency</p>
+          <div
+            aria-label="Payment currency"
+            className="flex max-w-full gap-1 overflow-x-auto rounded-full border border-[#e4e4e7] bg-[#f7f7f8] p-1 [scrollbar-width:thin]"
+            role="radiogroup"
+          >
+            {Object.values(BACHS_CURRENCIES).map((currency) => {
+              const isSelected = currency.code === oneTimeCurrency;
+              return (
+                <label
+                  key={currency.code}
+                  className={`relative inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-medium transition-colors ${
+                    isSelected
+                      ? 'bg-[#161820] text-white shadow-sm'
+                      : 'text-[#555761] hover:bg-white hover:text-[#161820]'
+                  }`}
+                >
+                  <input
+                    className="peer sr-only"
+                    type="radio"
+                    name="one-time-currency"
+                    value={currency.code}
+                    checked={isSelected}
+                    onChange={() => setOneTimeCurrency(currency.code)}
+                  />
+                  <span aria-hidden="true">{currency.flag}</span>
+                  <span>{currency.code}</span>
+                  <span className="pointer-events-none absolute inset-0 rounded-full peer-focus-visible:ring-2 peer-focus-visible:ring-[#059669] peer-focus-visible:ring-offset-1" />
+                </label>
+              );
+            })}
           </div>
         </div>
 

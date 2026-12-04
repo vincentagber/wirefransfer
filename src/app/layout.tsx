@@ -88,11 +88,31 @@ export default function RootLayout({
           {children}
         </main>
 
-        {/* Quiet Footer */}
-        <footer className="relative z-20 w-full px-5 py-5 text-center text-xs text-[#777982]">
-          <p className="tracking-wide">
-            Copyright 2026 WireTransfer | All Rights Reserved
-          </p>
+        <footer className="relative z-20 mt-auto w-full overflow-hidden bg-[#0d1424] px-5 pb-4 pt-8 text-[#f8fafc] sm:px-8 sm:pt-10">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-70 [background-image:linear-gradient(to_right,rgba(148,163,184,0.09)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,0.09)_1px,transparent_1px)] [background-size:36px_36px]"
+          />
+          <div className="relative mx-auto max-w-6xl">
+            <p className="border-b border-white/10 pb-5 text-center text-xs tracking-wide text-slate-400 sm:text-left">
+              Copyright 2026 WireTransfer | All Rights Reserved
+            </p>
+            <Link
+              href="/"
+              aria-label="WireTransfer home"
+              className="mx-auto mt-8 flex w-fit max-w-full items-center justify-center whitespace-nowrap rounded-lg text-[clamp(2.5rem,12vw,10rem)] font-bold leading-[0.85] tracking-[-0.09em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981] focus-visible:ring-offset-4 focus-visible:ring-offset-[#0d1424]"
+            >
+              {Array.from('WireTransfer').map((letter, index) => (
+                <span
+                  key={`${letter}-${index}`}
+                  aria-hidden="true"
+                  className="footer-wordmark-letter"
+                >
+                  {letter}
+                </span>
+              ))}
+            </Link>
+          </div>
         </footer>
       </body>
     </html>
