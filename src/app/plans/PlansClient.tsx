@@ -198,38 +198,43 @@ export default function PlansClient({
 
       <section
         aria-labelledby="one-time-title"
-        className="mx-auto mb-8 max-w-[740px] rounded-2xl border border-[#d4d4d8] bg-[#f7f7f8] p-5 sm:p-6"
+        className="mx-auto mb-8 max-w-[740px] rounded-2xl border border-[#d4d4d8] bg-white p-6 sm:p-8 shadow-[0_12px_36px_-24px_rgba(22,24,32,0.12)]"
       >
-        <div className="flex items-center justify-between gap-3 mb-4">
-          <h3 id="one-time-title" className="text-sm font-semibold uppercase tracking-[0.12em] text-[#047857]">
-            One-time payment (local currency)
-          </h3>
-          <p className="text-xs text-[#777982]">
-            Pay once in your local currency. Cards, bank transfers &amp; mobile money.
-          </p>
+        <div className="mb-6 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+          <div>
+            <h3 id="one-time-title" className="text-sm font-semibold uppercase tracking-[0.12em] text-[#047857]">
+              One-time payment
+            </h3>
+            <p className="mt-1 text-sm leading-relaxed text-[#555761]">
+              Pay once in your local currency. Cards, bank transfers &amp; mobile money.
+            </p>
+          </div>
+          <div className="flex flex-col items-end gap-1">
+            <span className="text-[13px] font-semibold text-[#161820]">
+              {oneTimePrice?.symbol ?? '$'}{oneTimePrice?.amount?.toLocaleString() ?? '10'}
+            </span>
+            <span className="text-[11px] text-[#777982]">one-time</span>
+          </div>
         </div>
 
         <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-          <label htmlFor="one-time-currency" className="text-xs font-medium text-[#555761]">
-            Currency
-          </label>
-          <select
-            id="one-time-currency"
-            value={oneTimeCurrency}
-            onChange={(e) => setOneTimeCurrency(e.target.value as BachsCurrencyCode)}
-            className="rounded-xl border border-[#d4d4d8] bg-white px-3 py-2 text-sm text-[#161820] focus:outline-none focus:ring-2 focus:ring-[#059669]"
-          >
-            {Object.values(BACHS_CURRENCIES).map((c) => (
-              <option key={c.code} value={c.code}>
-                {c.flag} {c.code} — {c.country}
-              </option>
-            ))}
-          </select>
-          {oneTimePrice && (
-            <span className="text-sm font-semibold text-[#161820]">
-              {oneTimePrice.symbol}{oneTimePrice.amount.toLocaleString()} one-time
-            </span>
-          )}
+          <div className="flex items-center gap-2 w-full sm:w-auto">
+            <label htmlFor="one-time-currency" className="text-xs font-medium text-[#555761]">
+              Currency
+            </label>
+            <select
+              id="one-time-currency"
+              value={oneTimeCurrency}
+              onChange={(e) => setOneTimeCurrency(e.target.value as BachsCurrencyCode)}
+              className="ml-auto rounded-xl border border-[#d4d4d8] bg-[#f7f7f8] px-3 py-2.5 text-sm text-[#161820] focus:outline-none focus:ring-2 focus:ring-[#059669]/50 sm:w-[220px]"
+            >
+              {Object.values(BACHS_CURRENCIES).map((c) => (
+                <option key={c.code} value={c.code}>
+                  {c.flag} {c.code} — {c.country}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
 
         <button
@@ -241,16 +246,16 @@ export default function PlansClient({
             currentPlan === 'pro' ||
             !oneTimePrice
           }
-          className="inline-flex h-10 w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-[#059669]/45 bg-white px-4 text-sm font-semibold text-[#047857] transition-colors hover:bg-[#059669]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] disabled:cursor-not-allowed disabled:opacity-55"
+          className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#059669] px-4 py-3 text-sm font-semibold text-white shadow-cta transition-colors hover:bg-[#047857] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-55 sm:mt-0"
         >
           <Wallet className="h-4 w-4" aria-hidden="true" />
           {isStartingCheckout ? (
             'Processing…'
           ) : (
-            `Pay ${oneTimePrice ? oneTimePrice.symbol + oneTimePrice.amount.toLocaleString() : '—'} once`
+            `Pay {oneTimePrice ? oneTimePrice.symbol + oneTimePrice.amount.toLocaleString() : '—'} once`
           )}
         </button>
-        <p className="mt-2 text-[11px] leading-relaxed text-[#777982]">
+        <p className="mt-5 text-[11px] leading-relaxed text-[#777982]">
           One-time payments are not recurring subscriptions. Recurring billing is available in USD
           through Bachs; local-currency recurring requires Bachs to enable it for your account.
         </p>
