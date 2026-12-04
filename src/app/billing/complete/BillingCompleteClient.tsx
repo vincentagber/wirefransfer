@@ -60,7 +60,7 @@ export default function BillingCompleteClient() {
       {isPro ? (
         <Link
           href="/"
-          className="mt-6 inline-flex h-11 w-full items-center justify-center rounded-xl bg-[#0073b9] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#0073b9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073b9] focus-visible:ring-offset-2"
+          className="mt-6 inline-flex h-11 w-full items-center justify-center rounded-xl bg-[#0073b9] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#002342] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073b9] focus-visible:ring-offset-2"
         >
           Continue to transfer
         </Link>

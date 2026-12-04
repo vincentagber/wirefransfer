@@ -75,7 +75,7 @@ export default function TransferSuccess({
           className={`h-9 inline-flex items-center gap-1.5 px-3.5 rounded-lg text-xs font-semibold transition-all duration-150 flex-shrink-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073b9] ${
             copied
               ? 'bg-[#0073b9] text-white'
-              : 'bg-[#002342] hover:bg-[#002342] text-white'
+              : 'bg-[#002342] hover:bg-[#0073b9] text-white'
           }`}
         >
           {copied ? (
@@ -153,7 +153,7 @@ export default function TransferSuccess({
           href={`/transfer/${transferId}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full h-12 px-5 bg-[#0073b9] hover:bg-[#0073b9] active:scale-[0.99] text-white font-semibold text-[14.5px] tracking-tight rounded-xl shadow-cta inline-flex items-center justify-center gap-2 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073b9] focus-visible:ring-offset-2 focus-visible:ring-offset-white whitespace-nowrap"
+          className="w-full h-12 px-5 bg-[#0073b9] hover:bg-[#002342] active:scale-[0.99] text-white font-semibold text-[14.5px] tracking-tight rounded-xl shadow-cta inline-flex items-center justify-center gap-2 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073b9] focus-visible:ring-offset-2 focus-visible:ring-offset-white whitespace-nowrap"
         >
           <span>Open transfer page</span>
           <ExternalLink className="w-4 h-4 stroke-[2.2]" />

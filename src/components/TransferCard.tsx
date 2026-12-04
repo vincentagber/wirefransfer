@@ -446,7 +446,7 @@ export default function TransferCard() {
                     type="button"
                     disabled={isBusy}
                     onClick={handleLoadDemo}
-                    className="h-8 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-medium text-[#002342] hover:text-[#002342] bg-[#d5d9db] hover:bg-[#d5d9db] border border-[#d5d9db] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073b9]/60 whitespace-nowrap disabled:opacity-50"
+                    className="h-8 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-medium text-[#002342] hover:text-[#0073b9] bg-[#d5d9db] hover:bg-[#e1d7ca] border border-[#d5d9db] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073b9]/60 whitespace-nowrap disabled:opacity-50"
                   >
                     <Files className="w-3.5 h-3.5 text-[#0073b9]" />
                     <span>Sample files</span>
@@ -612,10 +612,10 @@ export default function TransferCard() {
               onClick={handleTransfer}
               className={`w-full h-12 px-5 rounded-xl font-semibold text-[14.5px] tracking-tight flex items-center justify-center gap-2 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073b9] focus-visible:ring-offset-2 focus-visible:ring-offset-white whitespace-nowrap ${
                 files.length === 0
-                  ? 'bg-[#0073b9] hover:bg-[#0073b9] active:scale-[0.99] text-white shadow-cta cursor-pointer disabled:opacity-60'
+                  ? 'bg-[#0073b9] hover:bg-[#002342] active:scale-[0.99] text-white shadow-cta cursor-pointer disabled:opacity-60'
                   : isBusy
                   ? 'bg-[#0073b9]/85 text-white cursor-wait'
-                  : 'bg-[#0073b9] hover:bg-[#0073b9] active:scale-[0.99] text-white shadow-cta cursor-pointer'
+                  : 'bg-[#0073b9] hover:bg-[#002342] active:scale-[0.99] text-white shadow-cta cursor-pointer'
               }`}
             >
               {isTransferring ? (

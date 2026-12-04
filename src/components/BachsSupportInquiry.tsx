@@ -38,7 +38,7 @@ Thank you.`;
         <pre className="mb-3 overflow-auto rounded border border-[#d5d9db] bg-[#d5d9db] p-3 text-xs text-[#002342]">{body}</pre>
         <a
           href={mailto}
-          className="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-white bg-[#0073b9] hover:bg-[#0073b9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073b9] focus-visible:ring-offset-2"
+          className="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-white bg-[#0073b9] hover:bg-[#002342] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073b9] focus-visible:ring-offset-2"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"

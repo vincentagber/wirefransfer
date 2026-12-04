@@ -200,7 +200,7 @@ export default function RecipientCard({ transferId }: RecipientCardProps) {
           </p>
           <Link
             href="/"
-            className="inline-flex items-center justify-center gap-2 h-11 px-5 bg-[#0073b9] hover:bg-[#0073b9] active:scale-[0.99] text-white text-sm font-semibold rounded-xl shadow-cta transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073b9] focus-visible:ring-offset-2 focus-visible:ring-offset-white whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-2 h-11 px-5 bg-[#0073b9] hover:bg-[#002342] active:scale-[0.99] text-white text-sm font-semibold rounded-xl shadow-cta transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073b9] focus-visible:ring-offset-2 focus-visible:ring-offset-white whitespace-nowrap"
           >
             <ArrowLeft className="w-4 h-4 stroke-[2.2]" />
             <span>Start a new transfer</span>
@@ -301,7 +301,7 @@ export default function RecipientCard({ transferId }: RecipientCardProps) {
             <button
               type="submit"
               disabled={unlocking || !password.trim()}
-              className="w-full h-12 px-5 bg-[#0073b9] hover:bg-[#0073b9] active:scale-[0.99] text-white font-semibold text-[14.5px] tracking-tight rounded-xl shadow-cta inline-flex items-center justify-center gap-2 transition-all duration-150 disabled:opacity-45 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073b9] focus-visible:ring-offset-2 focus-visible:ring-offset-white whitespace-nowrap"
+              className="w-full h-12 px-5 bg-[#0073b9] hover:bg-[#002342] active:scale-[0.99] text-white font-semibold text-[14.5px] tracking-tight rounded-xl shadow-cta inline-flex items-center justify-center gap-2 transition-all duration-150 disabled:opacity-45 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073b9] focus-visible:ring-offset-2 focus-visible:ring-offset-white whitespace-nowrap"
             >
               {unlocking ? (
                 <>
@@ -370,7 +370,7 @@ export default function RecipientCard({ transferId }: RecipientCardProps) {
                 type="button"
                 disabled={downloadingZip || metadata.isExpired}
                 onClick={handleDownloadAllZip}
-                className="w-full h-12 px-5 bg-[#0073b9] hover:bg-[#0073b9] active:scale-[0.99] text-white font-semibold text-[14.5px] tracking-tight rounded-xl shadow-cta inline-flex items-center justify-center gap-2 transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073b9] focus-visible:ring-offset-2 focus-visible:ring-offset-white whitespace-nowrap"
+                className="w-full h-12 px-5 bg-[#0073b9] hover:bg-[#002342] active:scale-[0.99] text-white font-semibold text-[14.5px] tracking-tight rounded-xl shadow-cta inline-flex items-center justify-center gap-2 transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073b9] focus-visible:ring-offset-2 focus-visible:ring-offset-white whitespace-nowrap"
               >
                 {downloadingZip ? (
                   <>

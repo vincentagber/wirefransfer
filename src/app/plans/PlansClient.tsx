@@ -222,7 +222,7 @@ export default function PlansClient({
               currentPlan === 'pro' ||
               !selectedPrice
             }
-            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#0073b9] px-4 text-sm font-semibold text-white shadow-cta transition-colors hover:bg-[#0073b9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073b9] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-55"
+            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#0073b9] px-4 text-sm font-semibold text-white shadow-cta transition-colors hover:bg-[#002342] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073b9] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-55"
           >
             {isStartingCheckout ? (
               <>

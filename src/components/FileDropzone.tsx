@@ -66,7 +66,7 @@ export default function FileDropzone({ onFilesSelected }: FileDropzoneProps) {
         className={`group w-full relative flex flex-col items-center justify-center py-10 sm:py-12 px-5 rounded-2xl border border-dashed transition-all duration-150 cursor-pointer text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073b9]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white ${
           isDragOver
             ? 'border-[#0073b9] bg-[#0073b9]/[0.06] scale-[0.995]'
-            : 'border-[#d5d9db] hover:border-[#d5d9db] bg-[#d5d9db] hover:bg-white'
+            : 'border-[#d5d9db] hover:border-[#0073b9] bg-[#d5d9db] hover:bg-white'
         }`}
       >
         <div

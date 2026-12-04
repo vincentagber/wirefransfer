@@ -44,7 +44,7 @@ export default function FileList({
           type="button"
           disabled={disabled}
           onClick={onAddMoreFiles}
-          className="h-10 flex items-center justify-center gap-1.5 px-3 text-xs font-medium text-[#002342] hover:text-[#002342] border border-dashed border-[#d5d9db] hover:border-[#d5d9db] rounded-xl hover:bg-[#d5d9db] active:scale-[0.99] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073b9]/60 whitespace-nowrap disabled:opacity-40 disabled:pointer-events-none"
+          className="h-10 flex items-center justify-center gap-1.5 px-3 text-xs font-medium text-[#002342] hover:text-[#0073b9] border border-dashed border-[#d5d9db] hover:border-[#0073b9] rounded-xl hover:bg-[#d5d9db] active:scale-[0.99] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073b9]/60 whitespace-nowrap disabled:opacity-40 disabled:pointer-events-none"
         >
           <Plus className="w-3.5 h-3.5 stroke-[2.2]" />
           <span>Add more files or drop here</span>
