@@ -23,22 +23,22 @@ Thank you.`;
   const mailto = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
   return (
-    <section className="rounded-xl border border-[#d4d4d8] bg-[#f7f7f8] p-5 sm:p-6 mb-8">
-      <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#047857]">
+    <section className="rounded-xl border border-[#d5d9db] bg-[#d5d9db] p-5 sm:p-6 mb-8">
+      <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#0073b9]">
         Before going live — ask Bachs
       </p>
-      <p className="mb-4 text-sm leading-relaxed text-[#555761]">
+      <p className="mb-4 text-sm leading-relaxed text-[#002342]">
         Supporting 11 countries does not mean supporting 11 recurring subscription currencies. Bachs'
         recurring subscriptions are primarily supported on USD cards; NGN recurring is only available
         on accounts where Bachs has specifically enabled them. Confirm capabilities before localizing
         recurring prices.
       </p>
-      <div className="rounded-lg border border-[#d4d4d8] bg-white p-4 sm:p-5 text-sm text-[#161820]">
-        <p className="mb-2 font-medium text-[#047857]">Support message to copy:</p>
-        <pre className="mb-3 overflow-auto rounded border border-[#e7e7ea] bg-[#f7f7f8] p-3 text-xs text-[#555761]">{body}</pre>
+      <div className="rounded-lg border border-[#d5d9db] bg-white p-4 sm:p-5 text-sm text-[#002342]">
+        <p className="mb-2 font-medium text-[#0073b9]">Support message to copy:</p>
+        <pre className="mb-3 overflow-auto rounded border border-[#d5d9db] bg-[#d5d9db] p-3 text-xs text-[#002342]">{body}</pre>
         <a
           href={mailto}
-          className="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-white bg-[#059669] hover:bg-[#047857] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2"
+          className="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-white bg-[#0073b9] hover:bg-[#0073b9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073b9] focus-visible:ring-offset-2"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"

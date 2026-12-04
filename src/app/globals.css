@@ -5,7 +5,7 @@
 @layer base {
   :root {
     --background: #ffffff;
-    --foreground: #161820;
+    --foreground: #002342;
   }
 
   html {
@@ -23,7 +23,7 @@
   }
 
   ::selection {
-    background-color: #059669;
+    background-color: #0073b9;
     color: #ffffff;
   }
 }
@@ -39,17 +39,17 @@
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(22, 24, 32, 0.18);
+  background: rgba(0, 35, 66, 0.18);
   border-radius: 9999px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(22, 24, 32, 0.32);
+  background: rgba(0, 35, 66, 0.32);
 }
 
 .custom-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: rgba(22, 24, 32, 0.18) transparent;
+  scrollbar-color: rgba(0, 35, 66, 0.18) transparent;
 }
 
 @keyframes subtleFadeIn {
@@ -92,7 +92,7 @@
 }
 
 .footer-wordmark-letter:hover {
-  color: #10b981;
+  color: #0073b9;
   animation: footerLetterShake 520ms ease-in-out;
 }
 
@@ -130,18 +130,18 @@
   align-items: center;
   gap: 0.5rem;
   white-space: nowrap;
-  border: 1px solid #e4e4e7;
+  border: 1px solid #d5d9db;
   border-radius: 9999px;
   background: #ffffff;
   padding: 0.65rem 1rem;
-  color: #3f4148;
-  box-shadow: 0 2px 6px rgba(22, 24, 32, 0.08);
+  color: #002342;
+  box-shadow: 0 2px 6px rgba(0, 35, 66, 0.08);
   font-size: 0.875rem;
   font-weight: 500;
 }
 
 .country-marquee-code {
-  color: #77736d;
+  color: #002342;
   font-family: var(--font-jetbrains-mono), monospace;
   font-size: 0.6875rem;
   font-weight: 500;

@@ -35,24 +35,24 @@ export default function UploadProgressBar({
 
   return (
     <div
-      className="w-full bg-[#f7f7f8] border border-[#d4d4d8] rounded-2xl p-3.5 animate-subtle-in"
+      className="w-full bg-[#d5d9db] border border-[#d5d9db] rounded-2xl p-3.5 animate-subtle-in"
       aria-live="polite"
     >
       {/* Top status row */}
       <div className="flex items-center justify-between gap-3 mb-2.5">
         <div className="flex items-center gap-2 min-w-0">
           {isComplete ? (
-            <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0" aria-hidden="true" />
+            <CheckCircle2 className="w-4 h-4 text-[#0073b9] shrink-0" aria-hidden="true" />
           ) : (
-            <Loader2 className="w-4 h-4 text-[#059669] animate-spin shrink-0" aria-hidden="true" />
+            <Loader2 className="w-4 h-4 text-[#0073b9] animate-spin shrink-0" aria-hidden="true" />
           )}
-          <span className="text-xs font-medium text-[#161820] truncate">
+          <span className="text-xs font-medium text-[#002342] truncate">
             {statusText}
           </span>
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          <span className="font-mono tabular-nums text-xs font-semibold text-[#047857]">
+          <span className="font-mono tabular-nums text-xs font-semibold text-[#0073b9]">
             {clamped}%
           </span>
           {onCancel && !isComplete && (
@@ -61,7 +61,7 @@ export default function UploadProgressBar({
               onClick={onCancel}
               aria-label="Cancel upload"
               title="Cancel upload"
-              className="w-6 h-6 flex items-center justify-center rounded-md text-[#777982] hover:text-rose-600 hover:bg-rose-50 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669]/60"
+              className="w-6 h-6 flex items-center justify-center rounded-md text-[#002342] hover:text-[#0073b9] hover:bg-[#e1d7ca] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073b9]/60"
             >
               <X className="w-3.5 h-3.5 stroke-[2]" />
             </button>
@@ -76,21 +76,21 @@ export default function UploadProgressBar({
         aria-valuenow={clamped}
         aria-valuemin={0}
         aria-valuemax={100}
-        className="w-full h-2 rounded-full bg-[#d4d4d8]/60 overflow-hidden"
+        className="w-full h-2 rounded-full bg-[#d5d9db]/60 overflow-hidden"
       >
         <div
-          className="h-full w-full rounded-full bg-[#059669] origin-left transition-transform duration-150 ease-out"
+          className="h-full w-full rounded-full bg-[#0073b9] origin-left transition-transform duration-150 ease-out"
           style={{ transform: `scaleX(${clamped / 100})` }}
         />
       </div>
 
       {/* Byte Counter Footer */}
       {totalBytes > 0 && (
-        <div className="flex items-center justify-between gap-2 mt-2 text-[11px] text-[#777982] font-mono tabular-nums">
+        <div className="flex items-center justify-between gap-2 mt-2 text-[11px] text-[#002342] font-mono tabular-nums">
           <span>
             {formatBytes(Math.min(loadedBytes, totalBytes))} of {formatBytes(totalBytes)}
           </span>
-          <span className="text-zinc-500">
+          <span className="text-[#002342]">
             {phase === 'processing' ? 'Encrypting & storing' : isComplete ? 'Done' : 'Sending'}
           </span>
         </div>

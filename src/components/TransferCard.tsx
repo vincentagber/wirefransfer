@@ -406,16 +406,16 @@ export default function TransferCard() {
         onDragOver={handleCardDragOver}
         onDragLeave={handleCardDragLeave}
         onDrop={handleCardDrop}
-        className="relative w-full bg-white border border-[#d4d4d8] rounded-3xl p-5 sm:p-7 shadow-[0_24px_64px_-32px_rgba(22,24,32,0.24)] text-[#161820] box-border"
+        className="relative w-full bg-white border border-[#d5d9db] rounded-3xl p-5 sm:p-7 shadow-[0_24px_64px_-32px_rgba(0,35,66,0.24)] text-[#002342] box-border"
       >
         {/* Drag-to-append overlay when files are already staged */}
         {isCardDragOver && files.length > 0 && !createdTransferId && (
-          <div className="absolute inset-2 z-30 rounded-[18px] bg-white/95 border-2 border-dashed border-[#059669] flex flex-col items-center justify-center gap-2.5 pointer-events-none animate-subtle-in">
-            <div className="w-12 h-12 rounded-xl bg-[#059669]/12 border border-[#059669]/30 flex items-center justify-center text-[#047857]">
+          <div className="absolute inset-2 z-30 rounded-[18px] bg-white/95 border-2 border-dashed border-[#0073b9] flex flex-col items-center justify-center gap-2.5 pointer-events-none animate-subtle-in">
+            <div className="w-12 h-12 rounded-xl bg-[#0073b9]/12 border border-[#0073b9]/30 flex items-center justify-center text-[#0073b9]">
               <Upload className="w-5 h-5" />
             </div>
-            <p className="text-sm font-semibold text-[#161820]">Drop to add more files</p>
-            <p className="text-xs text-[#777982]">Added directly to your current transfer</p>
+            <p className="text-sm font-semibold text-[#002342]">Drop to add more files</p>
+            <p className="text-xs text-[#002342]">Added directly to your current transfer</p>
           </div>
         )}
 
@@ -433,9 +433,9 @@ export default function TransferCard() {
         ) : (
           <div className="animate-subtle-in">
             {/* Header */}
-            <div className="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-[#d4d4d8]/70">
+            <div className="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-[#d5d9db]/70">
               <div className="min-w-0">
-                <h2 className="text-[19px] sm:text-[21px] font-semibold tracking-tight text-[#161820] leading-tight truncate">
+                <h2 className="text-[19px] sm:text-[21px] font-semibold tracking-tight text-[#002342] leading-tight truncate">
                   Transfer files
                 </h2>
               </div>
@@ -446,9 +446,9 @@ export default function TransferCard() {
                     type="button"
                     disabled={isBusy}
                     onClick={handleLoadDemo}
-                    className="h-8 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-medium text-[#555761] hover:text-[#161820] bg-[#f7f7f8] hover:bg-[#efeff1] border border-[#d4d4d8] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669]/60 whitespace-nowrap disabled:opacity-50"
+                    className="h-8 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-medium text-[#002342] hover:text-[#002342] bg-[#d5d9db] hover:bg-[#d5d9db] border border-[#d5d9db] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073b9]/60 whitespace-nowrap disabled:opacity-50"
                   >
-                    <Files className="w-3.5 h-3.5 text-[#047857]" />
+                    <Files className="w-3.5 h-3.5 text-[#0073b9]" />
                     <span>Sample files</span>
                   </button>
                 ) : (
@@ -456,7 +456,7 @@ export default function TransferCard() {
                     type="button"
                     disabled={isBusy}
                     onClick={handleClearAll}
-                    className="h-8 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-medium text-[#777982] hover:text-rose-700 hover:bg-rose-50 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669]/60 whitespace-nowrap disabled:opacity-40 disabled:pointer-events-none"
+                    className="h-8 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-medium text-[#002342] hover:text-[#002342] hover:bg-[#e1d7ca] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073b9]/60 whitespace-nowrap disabled:opacity-40 disabled:pointer-events-none"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     <span>Clear all</span>
@@ -469,15 +469,15 @@ export default function TransferCard() {
             {errorMessage && (
               <div
                 role="alert"
-                className="mb-4 px-3.5 py-2.5 bg-rose-50 border border-rose-200 rounded-xl flex items-start gap-2.5 text-xs text-rose-800 animate-subtle-in"
+                className="mb-4 px-3.5 py-2.5 bg-[#e1d7ca] border border-[#d5d9db] rounded-xl flex items-start gap-2.5 text-xs text-[#002342] animate-subtle-in"
               >
-                <AlertCircle className="w-4 h-4 text-rose-600 flex-shrink-0 mt-0.5" />
+                <AlertCircle className="w-4 h-4 text-[#0073b9] flex-shrink-0 mt-0.5" />
                 <span className="flex-1 leading-relaxed">{errorMessage}</span>
                 <button
                   type="button"
                   onClick={() => setErrorMessage(null)}
                   aria-label="Dismiss error"
-                  className="w-6 h-6 -mr-1 -mt-0.5 flex items-center justify-center rounded-md text-rose-500 hover:text-rose-800 hover:bg-rose-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
+                  className="w-6 h-6 -mr-1 -mt-0.5 flex items-center justify-center rounded-md text-[#0073b9] hover:text-[#002342] hover:bg-[#d5d9db] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073b9]"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -499,13 +499,13 @@ export default function TransferCard() {
             </div>
 
             {/* Transfer Settings */}
-            <div className="pt-4 mb-5 border-t border-[#d4d4d8]/70">
+            <div className="pt-4 mb-5 border-t border-[#d5d9db]/70">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 {/* Expiration */}
                 <div className="flex flex-col min-w-0">
                   <label
                     htmlFor="expires-select"
-                    className="text-xs font-medium text-[#555761] mb-1.5"
+                    className="text-xs font-medium text-[#002342] mb-1.5"
                   >
                     Expires in
                   </label>
@@ -515,35 +515,35 @@ export default function TransferCard() {
                       disabled={isBusy}
                       value={expiresIn}
                       onChange={(e) => setExpiresIn(e.target.value as ExpiryOption)}
-                      className="w-full h-11 bg-[#f7f7f8] hover:bg-white focus:bg-white border border-[#d4d4d8] hover:border-[#b4b5ba] focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/20 rounded-xl px-3.5 pr-9 text-[13.5px] font-medium text-[#161820] appearance-none focus:outline-none transition-colors duration-150 cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed"
+                      className="w-full h-11 bg-[#d5d9db] hover:bg-white focus:bg-white border border-[#d5d9db] hover:border-[#d5d9db] focus:border-[#0073b9] focus:ring-2 focus:ring-[#0073b9]/20 rounded-xl px-3.5 pr-9 text-[13.5px] font-medium text-[#002342] appearance-none focus:outline-none transition-colors duration-150 cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed"
                     >
-                      <option value="1-day" className="bg-white text-[#161820]">
+                      <option value="1-day" className="bg-white text-[#002342]">
                         1 Day
                       </option>
-                      <option value="3-days" className="bg-white text-[#161820]">
+                      <option value="3-days" className="bg-white text-[#002342]">
                         3 Days
                       </option>
-                      <option value="1-week" className="bg-white text-[#161820]">
+                      <option value="1-week" className="bg-white text-[#002342]">
                         1 Week
                       </option>
                       <option
                         value="2-weeks"
                         disabled={currentPlan === 'free'}
-                        className="bg-white text-[#161820]"
+                        className="bg-white text-[#002342]"
                       >
                         2 Weeks · Pro
                       </option>
                       <option
                         value="1-month"
                         disabled={currentPlan === 'free'}
-                        className="bg-white text-[#161820]"
+                        className="bg-white text-[#002342]"
                       >
                         1 Month · Pro
                       </option>
                     </select>
                     <ChevronDown
                       aria-hidden="true"
-                      className="w-4 h-4 text-[#777982] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none stroke-[2]"
+                      className="w-4 h-4 text-[#002342] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none stroke-[2]"
                     />
                   </div>
                 </div>
@@ -553,14 +553,14 @@ export default function TransferCard() {
                   <div className="flex items-center justify-between gap-2 mb-1.5">
                     <label
                       htmlFor="password-input"
-                      className="text-xs font-medium text-[#555761] inline-flex items-center gap-1.5"
+                      className="text-xs font-medium text-[#002342] inline-flex items-center gap-1.5"
                     >
                       <span>Password</span>
                       {password.trim().length > 0 && (
-                        <Lock className="w-3 h-3 text-[#047857]" aria-hidden="true" />
+                        <Lock className="w-3 h-3 text-[#0073b9]" aria-hidden="true" />
                       )}
                     </label>
-                    <span className="text-[11px] text-[#777982]">Optional</span>
+                    <span className="text-[11px] text-[#002342]">Optional</span>
                   </div>
                   <div className="relative">
                     <input
@@ -571,13 +571,13 @@ export default function TransferCard() {
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Add protection"
                       autoComplete="new-password"
-                      className="w-full h-11 bg-[#f7f7f8] hover:bg-white focus:bg-white border border-[#d4d4d8] hover:border-[#b4b5ba] focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/20 rounded-xl px-3.5 pr-10 text-[13.5px] text-[#161820] placeholder:text-[#777982] focus:outline-none transition-colors duration-150 disabled:opacity-55 disabled:cursor-not-allowed"
+                      className="w-full h-11 bg-[#d5d9db] hover:bg-white focus:bg-white border border-[#d5d9db] hover:border-[#d5d9db] focus:border-[#0073b9] focus:ring-2 focus:ring-[#0073b9]/20 rounded-xl px-3.5 pr-10 text-[13.5px] text-[#002342] placeholder:text-[#002342] focus:outline-none transition-colors duration-150 disabled:opacity-55 disabled:cursor-not-allowed"
                     />
                     {password.length > 0 && !isBusy && (
                       <button
                         type="button"
                         onClick={() => setShowPassword((prev) => !prev)}
-                        className="w-8 h-8 flex items-center justify-center rounded-lg absolute right-1.5 top-1/2 -translate-y-1/2 text-[#777982] hover:text-[#161820] hover:bg-[#efeff1] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669]/60"
+                        className="w-8 h-8 flex items-center justify-center rounded-lg absolute right-1.5 top-1/2 -translate-y-1/2 text-[#002342] hover:text-[#002342] hover:bg-[#d5d9db] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073b9]/60"
                         aria-label={showPassword ? 'Hide password' : 'Show password'}
                       >
                         {showPassword ? (
@@ -610,12 +610,12 @@ export default function TransferCard() {
               type="button"
               disabled={isBusy}
               onClick={handleTransfer}
-              className={`w-full h-12 px-5 rounded-xl font-semibold text-[14.5px] tracking-tight flex items-center justify-center gap-2 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 focus-visible:ring-offset-white whitespace-nowrap ${
+              className={`w-full h-12 px-5 rounded-xl font-semibold text-[14.5px] tracking-tight flex items-center justify-center gap-2 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073b9] focus-visible:ring-offset-2 focus-visible:ring-offset-white whitespace-nowrap ${
                 files.length === 0
-                  ? 'bg-[#059669] hover:bg-[#047857] active:scale-[0.99] text-white shadow-cta cursor-pointer disabled:opacity-60'
+                  ? 'bg-[#0073b9] hover:bg-[#0073b9] active:scale-[0.99] text-white shadow-cta cursor-pointer disabled:opacity-60'
                   : isBusy
-                  ? 'bg-[#059669]/85 text-white cursor-wait'
-                  : 'bg-[#059669] hover:bg-[#047857] active:scale-[0.99] text-white shadow-cta cursor-pointer'
+                  ? 'bg-[#0073b9]/85 text-white cursor-wait'
+                  : 'bg-[#0073b9] hover:bg-[#0073b9] active:scale-[0.99] text-white shadow-cta cursor-pointer'
               }`}
             >
               {isTransferring ? (
@@ -655,9 +655,9 @@ export default function TransferCard() {
           <div
             role="status"
             aria-live="polite"
-            className="pointer-events-auto flex items-center gap-2.5 pl-3.5 pr-2.5 py-2.5 bg-white border border-[#d4d4d8] rounded-xl shadow-[0_12px_32px_rgba(22,24,32,0.16)] text-xs font-medium text-[#161820] whitespace-nowrap animate-subtle-in"
+            className="pointer-events-auto flex items-center gap-2.5 pl-3.5 pr-2.5 py-2.5 bg-white border border-[#d5d9db] rounded-xl shadow-[0_12px_32px_rgba(0,35,66,0.16)] text-xs font-medium text-[#002342] whitespace-nowrap animate-subtle-in"
           >
-            <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0" aria-hidden="true" />
+            <CheckCircle2 className="w-4 h-4 text-[#0073b9] shrink-0" aria-hidden="true" />
             <span>{toastMessage}</span>
             <button
               type="button"
@@ -666,7 +666,7 @@ export default function TransferCard() {
                 setToastMessage(null);
               }}
               aria-label="Dismiss notification"
-              className="w-6 h-6 flex items-center justify-center rounded-md text-[#777982] hover:text-[#161820] hover:bg-[#efeff1] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669]/60"
+              className="w-6 h-6 flex items-center justify-center rounded-md text-[#002342] hover:text-[#002342] hover:bg-[#d5d9db] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073b9]/60"
             >
               <X className="w-3.5 h-3.5" />
             </button>

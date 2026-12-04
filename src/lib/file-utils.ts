@@ -25,10 +25,10 @@ export function getFileTypeInfo(fileName: string, mimeType = ''): FileTypeInfo {
     return {
       extension: ext || 'xlsx',
       badgeLabel: ext.toUpperCase() || 'XLSX',
-      badgeBg: 'bg-emerald-600',
+      badgeBg: 'bg-[#0073b9]',
       badgeTextColor: 'text-white',
       iconType: 'sheet',
-      iconColor: 'text-emerald-400',
+      iconColor: 'text-[#0073b9]',
     };
   }
 
@@ -37,10 +37,10 @@ export function getFileTypeInfo(fileName: string, mimeType = ''): FileTypeInfo {
     return {
       extension: 'pdf',
       badgeLabel: 'PDF',
-      badgeBg: 'bg-rose-600',
+      badgeBg: 'bg-[#0073b9]',
       badgeTextColor: 'text-white',
       iconType: 'pdf',
-      iconColor: 'text-rose-400',
+      iconColor: 'text-[#0073b9]',
     };
   }
 
@@ -49,10 +49,10 @@ export function getFileTypeInfo(fileName: string, mimeType = ''): FileTypeInfo {
     return {
       extension: ext || 'docx',
       badgeLabel: ext.toUpperCase() || 'DOCX',
-      badgeBg: 'bg-blue-600',
+      badgeBg: 'bg-[#0073b9]',
       badgeTextColor: 'text-white',
       iconType: 'doc',
-      iconColor: 'text-blue-400',
+      iconColor: 'text-[#0073b9]',
     };
   }
 
@@ -61,10 +61,10 @@ export function getFileTypeInfo(fileName: string, mimeType = ''): FileTypeInfo {
     return {
       extension: 'svg',
       badgeLabel: 'SVG',
-      badgeBg: 'bg-neutral-600',
-      badgeTextColor: 'text-neutral-200',
+      badgeBg: 'bg-[#002342]',
+      badgeTextColor: 'text-[#d5d9db]',
       iconType: 'vector',
-      iconColor: 'text-neutral-300',
+      iconColor: 'text-[#d5d9db]',
     };
   }
 
@@ -73,10 +73,10 @@ export function getFileTypeInfo(fileName: string, mimeType = ''): FileTypeInfo {
     return {
       extension: ext || 'img',
       badgeLabel: ext.toUpperCase() || 'IMG',
-      badgeBg: 'bg-amber-600',
+      badgeBg: 'bg-[#0073b9]',
       badgeTextColor: 'text-white',
       iconType: 'image',
-      iconColor: 'text-amber-400',
+      iconColor: 'text-[#0073b9]',
     };
   }
 
@@ -85,10 +85,10 @@ export function getFileTypeInfo(fileName: string, mimeType = ''): FileTypeInfo {
     return {
       extension: ext || 'zip',
       badgeLabel: ext.toUpperCase() || 'ZIP',
-      badgeBg: 'bg-purple-600',
+      badgeBg: 'bg-[#002342]',
       badgeTextColor: 'text-white',
       iconType: 'archive',
-      iconColor: 'text-purple-400',
+      iconColor: 'text-[#0073b9]',
     };
   }
 
@@ -97,10 +97,10 @@ export function getFileTypeInfo(fileName: string, mimeType = ''): FileTypeInfo {
     return {
       extension: ext || 'audio',
       badgeLabel: ext.toUpperCase() || 'AUDIO',
-      badgeBg: 'bg-violet-600',
+      badgeBg: 'bg-[#0073b9]',
       badgeTextColor: 'text-white',
       iconType: 'audio',
-      iconColor: 'text-violet-400',
+      iconColor: 'text-[#0073b9]',
     };
   }
 
@@ -109,10 +109,10 @@ export function getFileTypeInfo(fileName: string, mimeType = ''): FileTypeInfo {
     return {
       extension: ext || 'video',
       badgeLabel: ext.toUpperCase() || 'VIDEO',
-      badgeBg: 'bg-pink-600',
+      badgeBg: 'bg-[#0073b9]',
       badgeTextColor: 'text-white',
       iconType: 'video',
-      iconColor: 'text-pink-400',
+      iconColor: 'text-[#0073b9]',
     };
   }
 
@@ -121,10 +121,10 @@ export function getFileTypeInfo(fileName: string, mimeType = ''): FileTypeInfo {
     return {
       extension: ext,
       badgeLabel: ext.toUpperCase(),
-      badgeBg: 'bg-cyan-600',
+      badgeBg: 'bg-[#0073b9]',
       badgeTextColor: 'text-white',
       iconType: 'code',
-      iconColor: 'text-cyan-400',
+      iconColor: 'text-[#0073b9]',
     };
   }
 
@@ -132,10 +132,10 @@ export function getFileTypeInfo(fileName: string, mimeType = ''): FileTypeInfo {
   return {
     extension: ext || 'file',
     badgeLabel: (ext || 'FILE').slice(0, 4).toUpperCase(),
-    badgeBg: 'bg-neutral-700',
-    badgeTextColor: 'text-neutral-200',
+    badgeBg: 'bg-[#002342]',
+    badgeTextColor: 'text-[#d5d9db]',
     iconType: 'default',
-    iconColor: 'text-neutral-400',
+    iconColor: 'text-[#d5d9db]',
   };
 }
 
