@@ -9,7 +9,7 @@ describe('validation and file utilities', () => {
       expect(result.error).toBe('Please select at least one file to transfer.');
     });
 
-    it('accepts valid files within 5GB limit', () => {
+    it('accepts valid files within the 3 GB Free transfer limit', () => {
       const sampleFiles = [
         { name: 'document.pdf', size: 1024 * 1024 * 10 }, // 10MB
         { name: 'image.png', size: 1024 * 1024 * 5 }, // 5MB
@@ -19,30 +19,62 @@ describe('validation and file utilities', () => {
       expect(result.error).toBeUndefined();
     });
 
-    it('rejects transfers exceeding 5GB limit', () => {
+    it('accepts a Free transfer exactly at the 3 GB total limit', () => {
+      const result = validateTransferFiles([
+        { name: 'large-video.mp4', size: 2 * 1024 ** 3 },
+        { name: 'archive.zip', size: 1 * 1024 ** 3 },
+      ]);
+      expect(result.valid).toBe(true);
+    });
+
+    it('rejects Free transfers exceeding the 3 GB limit', () => {
       const oversizedFiles = [
-        { name: 'huge_video_1.mp4', size: 3 * 1024 * 1024 * 1024 }, // 3GB
-        { name: 'huge_video_2.mp4', size: 2.5 * 1024 * 1024 * 1024 }, // 2.5GB (total 5.5GB > 5GB)
+        { name: 'huge_video_1.mp4', size: 2 * 1024 ** 3 },
+        { name: 'huge_video_2.mp4', size: 1.1 * 1024 ** 3 },
       ];
       const result = validateTransferFiles(oversizedFiles);
       expect(result.valid).toBe(false);
-      expect(result.error).toContain('exceeds the 5 GB limit');
+      expect(result.error).toContain('exceeds the 3 GB limit');
     });
 
-    it('allows Pro files up to 20 GB but not above the per-file limit', () => {
+    it('allows Pro files up to 10 GB but not above the per-file limit', () => {
       expect(
         validateTransferFiles(
-          [{ name: 'large-video.mp4', size: 20 * 1024 ** 3 }],
+          [{ name: 'large-video.mp4', size: 10 * 1024 ** 3 }],
           'pro'
         ).valid
       ).toBe(true);
 
       const result = validateTransferFiles(
-        [{ name: 'too-large-video.mp4', size: 20 * 1024 ** 3 + 1 }],
+        [{ name: 'too-large-video.mp4', size: 10 * 1024 ** 3 + 1 }],
         'pro'
       );
       expect(result.valid).toBe(false);
-      expect(result.error).toContain('20 GB require an upgrade');
+      expect(result.error).toContain('10 GB require an upgrade');
+    });
+
+    it('rejects Pro transfers exceeding the 20 GB total limit', () => {
+      const result = validateTransferFiles(
+        [
+          { name: 'large-video-1.mp4', size: 10 * 1024 ** 3 },
+          { name: 'large-video-2.mp4', size: 10 * 1024 ** 3 },
+          { name: 'large-video-3.mp4', size: 1 },
+        ],
+        'pro'
+      );
+      expect(result.valid).toBe(false);
+      expect(result.error).toContain('exceeds the 20 GB limit');
+    });
+
+    it('accepts a Pro transfer exactly at the 20 GB total limit', () => {
+      const result = validateTransferFiles(
+        [
+          { name: 'large-video-1.mp4', size: 10 * 1024 ** 3 },
+          { name: 'large-video-2.mp4', size: 10 * 1024 ** 3 },
+        ],
+        'pro'
+      );
+      expect(result.valid).toBe(true);
     });
 
     it('rejects transfers with more than 100 files', () => {

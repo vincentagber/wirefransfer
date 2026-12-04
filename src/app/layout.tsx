@@ -21,7 +21,7 @@ const jetBrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: 'WireTransfer — Fast & Secure Ephemeral File Sharing',
-  description: 'Share files seamlessly up to 5GB with optional password protection and custom expiration times.',
+  description: 'Share files up to 2 GB per file (3 GB per transfer) on Free, or 10 GB per file (20 GB per transfer) with Pro, with optional password protection and custom expiration times.',
   icons: {
     icon: '/wiretransfer-icon.svg',
   },

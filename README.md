@@ -11,8 +11,8 @@ A modern, high-performance, dark-mode file transfer web application built with *
 - **🎨 Exact Aesthetic Replica**: Dark mode glassmorphism UI over a stylized night Earth orbit view with glowing city lights and atmospheric curvature.
 - **📁 File Management**:
   - Drag-and-drop or file picker upload.
-  - Free plan: 3 GB per file and 5 GB per transfer.
-  - Pro plan: $9/month, 20 GB per file and 50 GB per transfer.
+  - Free plan: 2 GB per file and 3 GB per transfer.
+  - Pro plan: $10/month, 10 GB per file and 20 GB per transfer.
   - Upgrade prompt keeps the selected files in the browser while the sender chooses a plan and completes checkout.
   - Multipart uploads go directly from the browser to Cloudflare R2; files are not Base64-encoded or sent through the Next.js server.
   - Multi-format support: Excel (`.xlsx`, `.xls`, `.csv`), PDFs, Word Documents (`.docx`), Vectors (`.svg`, images), Archives (`.zip`), Videos, Audio, Code.
@@ -95,7 +95,7 @@ The local app can run without these services, but creating a transfer requires S
    - Apply `supabase/migrations/20261204180000_billing_and_transfer_storage.sql`.
    - Enable email authentication and set the auth redirect URL to `http://localhost:3000/auth/callback` (plus your production URL).
 2. **Bachs**
-   - Create a monthly Pro product priced at **$9 USD/month** and set its product ID and API key.
+   - Create a monthly Pro product priced at **$10 USD/month** and set its product ID and API key.
    - Configure a webhook to `https://<your-domain>/api/webhooks/bachs` for subscription created, updated, and deleted events; save the signing secret.
    - Pro access is enabled only after a valid webhook updates the subscription record.
 3. **Cloudflare R2**

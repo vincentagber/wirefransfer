@@ -25,7 +25,7 @@ function createFileWithSize(name: string, size: number): File {
 }
 
 describe('large-file upgrade prompt', () => {
-  it('offers the plans page before adding a file larger than 3 GB', async () => {
+  it('offers the plans page before adding a file larger than 2 GB', async () => {
     mockPlanStatus();
     render(<TransferCard />);
     const fileInput = document.querySelector<HTMLInputElement>('input[type="file"]');
@@ -65,7 +65,7 @@ describe('large-file upgrade prompt', () => {
     });
   });
 
-  it('accepts a file exactly at the 3 GB limit', async () => {
+  it('accepts a file exactly at the 2 GB limit', async () => {
     mockPlanStatus();
     render(<TransferCard />);
     const fileInput = document.querySelector<HTMLInputElement>('input[type="file"]');

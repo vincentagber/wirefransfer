@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Crown, Loader2, X } from 'lucide-react';
 import { formatBytes } from '@/lib/formatters';
 import { MAX_FREE_FILE_SIZE_BYTES } from '@/lib/file-utils';
+import { PLANS } from '@/lib/plans';
 
 interface UpgradePromptModalProps {
   fileName: string;
@@ -101,15 +102,15 @@ export default function UpgradePromptModal({
           id="upgrade-modal-title"
           className="pr-8 text-xl font-semibold leading-tight tracking-tight"
         >
-          Need to send a bigger file?
+          {limitType === 'file' ? 'Need to send a bigger file?' : 'Need a larger transfer?'}
         </h2>
         <p
           id="upgrade-modal-description"
           className="mt-2 text-sm leading-relaxed text-[#555761]"
         >
           {limitType === 'file'
-            ? 'Files over 3 GB require an upgraded plan. Choose Pro to send files up to 20 GB.'
-            : 'This transfer is over the Free plan’s 5 GB total limit. Choose Pro to send up to 50 GB.'}
+            ? `Files over ${formatBytes(MAX_FREE_FILE_SIZE_BYTES)} require an upgraded plan. Choose Pro to send files up to ${formatBytes(PLANS.pro.maxFileSizeBytes)}.`
+            : `This transfer exceeds the Free plan’s ${formatBytes(PLANS.free.maxTransferSizeBytes)} total limit. Choose Pro to send up to ${formatBytes(PLANS.pro.maxTransferSizeBytes)}.`}
         </p>
 
         <div className="mt-5 rounded-xl border border-[#d4d4d8] bg-[#f7f7f8] px-4 py-3">
@@ -119,7 +120,7 @@ export default function UpgradePromptModal({
           <p className="mt-1 text-xs text-[#777982]">
             {limitType === 'file'
               ? `Free plan limit: ${formatBytes(MAX_FREE_FILE_SIZE_BYTES)} per file`
-              : 'Free plan limit: 5 GB per transfer'}
+              : `Free plan limit: ${formatBytes(PLANS.free.maxTransferSizeBytes)} per transfer`}
           </p>
         </div>
 

@@ -2,6 +2,8 @@
 
 import React, { useRef, useState } from 'react';
 import { Upload } from 'lucide-react';
+import { formatBytes } from '@/lib/formatters';
+import { MAX_FREE_FILE_SIZE_BYTES, MAX_TOTAL_SIZE_BYTES } from '@/lib/file-utils';
 
 interface FileDropzoneProps {
   onFilesSelected: (files: FileList | File[]) => void;
@@ -93,9 +95,15 @@ export default function FileDropzone({ onFilesSelected }: FileDropzoneProps) {
         <p className="text-xs text-[#777982] mt-1.5">
           Any format
           <span className="mx-1.5 text-[#b4b5ba]" aria-hidden="true">·</span>
-          <span className="font-medium tabular-nums text-[#555761]">3 GB</span> per file
+          <span className="font-medium tabular-nums text-[#555761]">
+            {formatBytes(MAX_FREE_FILE_SIZE_BYTES)}
+          </span>{' '}
+          per file
           <span className="mx-1.5 text-[#b4b5ba]" aria-hidden="true">·</span>
-          <span className="font-medium tabular-nums text-[#555761]">5 GB</span> per transfer
+          <span className="font-medium tabular-nums text-[#555761]">
+            {formatBytes(MAX_TOTAL_SIZE_BYTES)}
+          </span>{' '}
+          per transfer
         </p>
       </button>
     </div>
