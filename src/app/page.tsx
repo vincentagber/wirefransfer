@@ -1,5 +1,4 @@
-import Link from 'next/link';
-import { ArrowRight, ChevronRight, Clock3, Files, LockKeyhole } from 'lucide-react';
+import { ChevronRight, Clock3, Files, LockKeyhole } from 'lucide-react';
 import TransferCard from '@/components/TransferCard';
 import { BACHS_SUPPORTED_COUNTRIES } from '@/lib/currencies';
 import { formatBytes } from '@/lib/formatters';
@@ -44,13 +43,35 @@ export default function HomePage() {
       <section
         id="how-it-works"
         aria-labelledby="how-it-works-title"
-        className="relative isolate mt-20 overflow-hidden rounded-[1.75rem] bg-[#2b1d17] px-5 py-9 text-[#f8f4ec] scroll-mt-24 sm:px-8 sm:py-11 lg:px-10 lg:py-12"
+        className="relative isolate left-1/2 mt-20 w-screen -translate-x-1/2 overflow-hidden bg-[#2b1d17] text-[#f8f4ec] scroll-mt-24"
       >
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-40 [background-image:linear-gradient(to_right,rgba(248,244,236,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(248,244,236,0.05)_1px,transparent_1px)] [background-size:40px_40px]"
         />
-        <div className="relative">
+        <svg
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-6 w-full"
+          viewBox="0 0 1600 24"
+          preserveAspectRatio="none"
+        >
+          <path
+            fill="#ffffff"
+            d="M0 0H1600V18L1597 15L1576 17L1566 11L1539 18L1522 18L1511 17L1502 12L1486 13L1464 11L1450 14L1425 17L1399 10L1379 15L1365 14L1341 17L1318 14L1303 18L1276 10L1250 12L1225 12L1208 17L1192 11L1181 13L1157 12L1134 16L1120 16L1105 12L1092 18L1079 11L1061 16L1036 16L1019 13L1002 14L988 16L973 13L964 12L951 10L934 15L924 18L909 16L895 18L875 13L865 15L846 11L827 10L817 16L795 15L778 14L758 13L745 14L724 14L709 15L695 17L681 10L655 18L636 17L613 10L598 11L576 12L555 11L533 12L523 14L506 14L491 18L475 17L448 15L434 10L414 11L392 16L366 14L345 10L333 16L317 10L294 13L276 12L261 14L247 16L235 18L225 11L212 17L186 17L160 16L150 14L140 18L127 15L102 11L82 15L71 11L51 14L27 14L14 17L0 13Z"
+          />
+        </svg>
+        <svg
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-6 w-full"
+          viewBox="0 0 1600 24"
+          preserveAspectRatio="none"
+        >
+          <path
+            fill="#ffffff"
+            d="M0 14L10 14L36 17L59 15L70 10L94 18L114 14L132 18L151 10L178 11L198 11L208 12L226 17L248 18L275 16L295 17L317 10L337 14L348 17L358 14L380 10L394 16L411 12L431 11L447 10L468 16L495 10L504 10L516 18L534 18L554 18L569 15L589 10L612 11L636 12L663 14L679 13L700 13L724 15L742 18L751 10L763 12L777 12L793 11L807 17L816 17L827 15L842 12L868 17L877 10L904 11L915 14L928 14L938 14L958 11L980 14L1007 14L1033 18L1057 11L1081 12L1102 15L1115 14L1130 11L1145 14L1163 14L1175 14L1189 17L1205 15L1225 15L1250 11L1276 13L1293 15L1319 10L1328 18L1352 12L1365 11L1388 13L1404 13L1427 17L1452 16L1469 18L1479 10L1506 10L1523 17L1538 18L1553 17L1571 17L1595 16L1600 11V24H0Z"
+          />
+        </svg>
+        <div className="relative z-10 mx-auto w-full max-w-6xl px-5 py-12 sm:px-8 sm:py-14 lg:px-10 lg:py-16">
           <header className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(15rem,0.65fr)] md:items-end md:gap-8">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#b8c6b7]">
@@ -64,7 +85,7 @@ export default function HomePage() {
               </h2>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-[#e1d7ca] md:justify-self-end">
-              Each transfer gets one share link, an expiry, and optional password protection.
+              Every transfer has one link, with expiry and optional password protection built in.
             </p>
           </header>
 
@@ -156,46 +177,53 @@ export default function HomePage() {
 
       <section
         id="supported-payments"
-        aria-labelledby="supported-payments-title"
-        className="mx-auto mt-20 grid max-w-5xl scroll-mt-24 gap-8 rounded-[1.75rem] border border-[#e8e1d8] bg-[#fbfaf7] p-5 sm:p-7 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-12 lg:p-8"
+        aria-label="Local payment countries. Focus to pause the scrolling list."
+        tabIndex={0}
+        className="country-marquee relative isolate left-1/2 mt-20 w-screen -translate-x-1/2 scroll-mt-24 overflow-hidden bg-[#f7f7f8] py-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669]"
       >
-        <header>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#047857]">
-            Local Pro payments
-          </p>
-          <h2
-            id="supported-payments-title"
-            className="mt-3 font-serif text-2xl leading-tight tracking-tight text-[#201a16] sm:text-3xl"
-          >
-            Pay in local currency.
-          </h2>
-          <p className="mt-3 max-w-md text-sm leading-relaxed text-[#5b5047]">
-            One-time Pro checkout is available in local currency across{' '}
-            {BACHS_SUPPORTED_COUNTRIES.length} countries. Monthly Pro subscriptions are billed in USD.
-          </p>
-          <Link
-            href="/plans"
-            className="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#161820] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#2c2f3a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2"
-          >
-            See plans
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </header>
-        <ul className="grid grid-cols-1 self-start sm:grid-cols-2">
-          {BACHS_SUPPORTED_COUNTRIES.map((country) => (
-            <li
-              key={country.name}
-              className="flex min-w-0 items-center gap-2 border-b border-[#e4e4e7] py-3 text-sm text-[#3f4148] sm:pr-4"
-            >
-              <span aria-hidden="true">{country.flag}</span>
-              <span className="truncate">{country.name}</span>
-              <span className="ml-auto shrink-0 font-mono text-[11px] font-medium tracking-wide text-[#77736d]">
-                {country.currencyCode}
-              </span>
-            </li>
-          ))}
-        </ul>
+        <div className="mx-auto max-w-[1800px] space-y-4">
+          <CountryTrack />
+          <CountryTrack reverse decorative />
+        </div>
       </section>
+    </div>
+  );
+}
+
+function CountryTrack({
+  reverse = false,
+  decorative = false,
+}: {
+  reverse?: boolean;
+  decorative?: boolean;
+}) {
+  const countries = reverse
+    ? [...BACHS_SUPPORTED_COUNTRIES].reverse()
+    : BACHS_SUPPORTED_COUNTRIES;
+
+  return (
+    <div
+      aria-hidden={decorative || undefined}
+      className={`country-marquee-row${decorative ? ' country-marquee-row--decorative' : ''}`}
+    >
+      <div className={`country-marquee-track${reverse ? ' country-marquee-track--reverse' : ''}`}>
+        {[false, true].map((duplicate) => (
+          <ul
+            key={duplicate ? 'duplicate' : 'countries'}
+            aria-label={duplicate ? undefined : 'Supported countries and currencies'}
+            aria-hidden={duplicate || undefined}
+            className={`country-marquee-group${duplicate ? ' country-marquee-group--duplicate' : ''}`}
+          >
+            {countries.map((country) => (
+              <li key={country.name} className="country-marquee-pill">
+                <span aria-hidden="true">{country.flag}</span>
+                <span>{country.name}</span>
+                <span className="country-marquee-code">{country.currencyCode}</span>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
     </div>
   );
 }
