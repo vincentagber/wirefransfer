@@ -52,9 +52,9 @@ export default function TransferSuccess({
       {/* Confirmation Emblem */}
       <div
         aria-hidden="true"
-        className="w-12 h-12 rounded-2xl bg-[#c8fa37]/12 border border-[#c8fa37]/30 flex items-center justify-center mb-4"
+        className="w-12 h-12 rounded-2xl bg-[#059669]/10 border border-[#059669]/25 flex items-center justify-center mb-4"
       >
-        <CheckCircle2 className="w-6 h-6 text-[#c8fa37] stroke-[2]" />
+        <CheckCircle2 className="w-6 h-6 text-[#059669] stroke-[2]" />
       </div>
 
       <h1 className="text-[20px] sm:text-[22px] font-semibold text-[#161820] tracking-tight leading-tight">
@@ -72,9 +72,9 @@ export default function TransferSuccess({
         <button
           type="button"
           onClick={handleCopyClick}
-          className={`h-9 inline-flex items-center gap-1.5 px-3.5 rounded-lg text-xs font-semibold transition-all duration-150 flex-shrink-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c8fa37] ${
+          className={`h-9 inline-flex items-center gap-1.5 px-3.5 rounded-lg text-xs font-semibold transition-all duration-150 flex-shrink-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] ${
             copied
-              ? 'bg-[#c8fa37] text-[#090a0d]'
+              ? 'bg-[#047857] text-white'
               : 'bg-[#161820] hover:bg-[#2c2f3a] text-white'
           }`}
         >
@@ -117,7 +117,7 @@ export default function TransferSuccess({
         <div className="px-2 flex flex-col items-center min-w-0">
           <span className="text-[11px] font-medium text-[#777982] mb-1 inline-flex items-center gap-1">
             <ShieldCheck
-              className={`w-3 h-3 ${hasPassword ? 'text-[#c8fa37]' : 'text-zinc-500'}`}
+              className={`w-3 h-3 ${hasPassword ? 'text-[#047857]' : 'text-zinc-500'}`}
               aria-hidden="true"
             />
             <span>Access</span>
@@ -134,7 +134,7 @@ export default function TransferSuccess({
           type="button"
           onClick={() => setShowQr((prev) => !prev)}
           aria-expanded={showQr}
-          className="h-9 text-xs font-medium text-[#777982] hover:text-[#161820] inline-flex items-center justify-center gap-1.5 px-3 rounded-lg hover:bg-[#f7f7f8] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c8fa37]/70"
+          className="h-9 text-xs font-medium text-[#777982] hover:text-[#161820] inline-flex items-center justify-center gap-1.5 px-3 rounded-lg hover:bg-[#f7f7f8] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669]/60"
         >
           <QrCode className="w-3.5 h-3.5" />
           <span>{showQr ? 'Hide QR code' : 'Show QR code for mobile'}</span>
@@ -153,7 +153,7 @@ export default function TransferSuccess({
           href={`/transfer/${transferId}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full h-12 px-5 bg-[#c8fa37] hover:bg-[#d4ff52] active:scale-[0.99] text-[#161820] font-semibold text-[14.5px] tracking-tight rounded-xl shadow-cta inline-flex items-center justify-center gap-2 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c8fa37] focus-visible:ring-offset-2 focus-visible:ring-offset-white whitespace-nowrap"
+          className="w-full h-12 px-5 bg-[#059669] hover:bg-[#047857] active:scale-[0.99] text-white font-semibold text-[14.5px] tracking-tight rounded-xl shadow-cta inline-flex items-center justify-center gap-2 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 focus-visible:ring-offset-white whitespace-nowrap"
         >
           <span>Open transfer page</span>
           <ExternalLink className="w-4 h-4 stroke-[2.2]" />
@@ -162,7 +162,7 @@ export default function TransferSuccess({
         <button
           type="button"
           onClick={onReset}
-          className="w-full h-10 px-4 bg-transparent hover:bg-[#f7f7f8] text-[#777982] hover:text-[#161820] text-xs font-medium rounded-xl inline-flex items-center justify-center gap-1.5 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c8fa37]/70 whitespace-nowrap"
+          className="w-full h-10 px-4 bg-transparent hover:bg-[#f7f7f8] text-[#777982] hover:text-[#161820] text-xs font-medium rounded-xl inline-flex items-center justify-center gap-1.5 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669]/60 whitespace-nowrap"
         >
           <RotateCcw className="w-3.5 h-3.5" />
           <span>Transfer more files</span>

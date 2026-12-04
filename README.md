@@ -15,7 +15,7 @@ A modern, high-performance, dark-mode file transfer web application built with *
   - Custom file type badges with tailored color codes (e.g. Green XLSX, Red PDF, Blue DOCX, Slate SVG, Purple ZIP).
   - Dynamic file size calculation and truncation of long filenames.
   - Individual file removal with instant reactive counter updates.
-- **⚡ High-Impact Primary Action**: Vibrant neon lime green button (`#c8fa37`) displaying reactive file count and formatted payload size (`Transfer 5 files • 104.5 KB`).
+- **⚡ High-Impact Primary Action**: High-contrast emerald button (`#059669`) displaying reactive file count and formatted payload size (`Transfer 5 files • 104.5 KB`).
 - **⏳ Expiration Controls**: Customizable transfer lifetime:
   - `1 Day`
   - `3 Days`

@@ -13,9 +13,9 @@ const config: Config = {
         foreground: '#161820',
         gray: '#d4d4d8',
         accent: {
-          DEFAULT: '#c8fa37',
-          hover: '#d4ff52',
-          dark: '#a8d925',
+          DEFAULT: '#059669',
+          hover: '#047857',
+          dark: '#065f46',
         },
         surface: {
           card: '#121318',
@@ -30,7 +30,7 @@ const config: Config = {
       },
       boxShadow: {
         card: '0 24px 64px -16px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.06)',
-        cta: '0 1px 2px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45)',
+        cta: '0 1px 2px rgba(6, 95, 70, 0.25), 0 4px 12px -2px rgba(5, 150, 105, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.16)',
       },
       borderRadius: {
         '3xl': '24px',

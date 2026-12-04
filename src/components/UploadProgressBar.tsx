@@ -42,9 +42,9 @@ export default function UploadProgressBar({
       <div className="flex items-center justify-between gap-3 mb-2.5">
         <div className="flex items-center gap-2 min-w-0">
           {isComplete ? (
-            <CheckCircle2 className="w-4 h-4 text-[#c8fa37] shrink-0" aria-hidden="true" />
+            <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0" aria-hidden="true" />
           ) : (
-            <Loader2 className="w-4 h-4 text-[#c8fa37] animate-spin shrink-0" aria-hidden="true" />
+            <Loader2 className="w-4 h-4 text-[#059669] animate-spin shrink-0" aria-hidden="true" />
           )}
           <span className="text-xs font-medium text-[#161820] truncate">
             {statusText}
@@ -52,7 +52,7 @@ export default function UploadProgressBar({
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          <span className="font-mono tabular-nums text-xs font-semibold text-[#c8fa37]">
+          <span className="font-mono tabular-nums text-xs font-semibold text-[#047857]">
             {clamped}%
           </span>
           {onCancel && !isComplete && (
@@ -61,7 +61,7 @@ export default function UploadProgressBar({
               onClick={onCancel}
               aria-label="Cancel upload"
               title="Cancel upload"
-              className="w-6 h-6 flex items-center justify-center rounded-md text-zinc-400 hover:text-rose-300 hover:bg-rose-500/10 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c8fa37]/70"
+              className="w-6 h-6 flex items-center justify-center rounded-md text-[#777982] hover:text-rose-600 hover:bg-rose-50 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669]/60"
             >
               <X className="w-3.5 h-3.5 stroke-[2]" />
             </button>
@@ -79,7 +79,7 @@ export default function UploadProgressBar({
         className="w-full h-2 rounded-full bg-[#d4d4d8]/60 overflow-hidden"
       >
         <div
-          className="h-full w-full rounded-full bg-[#c8fa37] origin-left transition-transform duration-150 ease-out"
+          className="h-full w-full rounded-full bg-[#059669] origin-left transition-transform duration-150 ease-out"
           style={{ transform: `scaleX(${clamped / 100})` }}
         />
       </div>

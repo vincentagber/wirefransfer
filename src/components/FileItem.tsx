@@ -59,7 +59,7 @@ export default function FileItem({
             onRemove(id);
           }}
           aria-label={`Remove ${name}`}
-          className="w-10 h-10 sm:w-9 sm:h-9 flex items-center justify-center rounded-xl text-zinc-400 hover:text-rose-300 hover:bg-rose-500/10 active:scale-95 transition-all duration-150 flex-shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c8fa37]/70"
+          className="w-10 h-10 sm:w-9 sm:h-9 flex items-center justify-center rounded-xl text-[#777982] hover:text-rose-600 hover:bg-rose-50 active:scale-95 transition-all duration-150 flex-shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669]/60"
         >
           <X className="w-4 h-4 stroke-[2]" />
         </button>

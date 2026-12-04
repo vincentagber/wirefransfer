@@ -148,7 +148,7 @@ export default function RecipientCard({ transferId }: RecipientCardProps) {
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Wirefransfe_${transferId}.zip`;
+      a.download = `WireTransfer_${transferId}.zip`;
       document.body.appendChild(a);
       a.click();
       window.URL.revokeObjectURL(url);
@@ -207,7 +207,7 @@ export default function RecipientCard({ transferId }: RecipientCardProps) {
             aria-hidden="true"
             className="w-12 h-12 rounded-2xl bg-rose-500/10 border border-rose-500/25 flex items-center justify-center mx-auto mb-4"
           >
-            <ShieldAlert className="w-6 h-6 text-rose-400" />
+            <ShieldAlert className="w-6 h-6 text-rose-500" />
           </div>
           <h1 className="text-[20px] font-semibold tracking-tight text-[#161820] mb-1.5">
             Transfer unavailable
@@ -217,7 +217,7 @@ export default function RecipientCard({ transferId }: RecipientCardProps) {
           </p>
           <Link
             href="/"
-            className="inline-flex items-center justify-center gap-2 h-11 px-5 bg-[#c8fa37] hover:bg-[#d4ff52] active:scale-[0.99] text-[#161820] text-sm font-semibold rounded-xl shadow-cta transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c8fa37] focus-visible:ring-offset-2 focus-visible:ring-offset-white whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-2 h-11 px-5 bg-[#059669] hover:bg-[#047857] active:scale-[0.99] text-white text-sm font-semibold rounded-xl shadow-cta transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 focus-visible:ring-offset-white whitespace-nowrap"
           >
             <ArrowLeft className="w-4 h-4 stroke-[2.2]" />
             <span>Start a new transfer</span>
@@ -254,7 +254,7 @@ export default function RecipientCard({ transferId }: RecipientCardProps) {
             role="alert"
             className="mb-4 px-3.5 py-2.5 bg-rose-50 border border-rose-200 rounded-xl flex items-start gap-2.5 text-xs text-rose-800 animate-subtle-in"
           >
-            <AlertCircle className="w-4 h-4 text-rose-400 flex-shrink-0 mt-0.5" />
+            <AlertCircle className="w-4 h-4 text-rose-600 flex-shrink-0 mt-0.5" />
             <span className="leading-relaxed">{error}</span>
           </div>
         )}
@@ -296,14 +296,14 @@ export default function RecipientCard({ transferId }: RecipientCardProps) {
                   placeholder="Enter password"
                   autoComplete="current-password"
                   autoFocus
-                  className="w-full h-11 bg-[#f7f7f8] hover:bg-white focus:bg-white border border-[#d4d4d8] hover:border-[#b4b5ba] focus:border-[#161820] focus:ring-2 focus:ring-[#c8fa37]/25 rounded-xl px-3.5 pr-10 text-sm text-[#161820] placeholder:text-[#777982] focus:outline-none transition-colors duration-150"
+                  className="w-full h-11 bg-[#f7f7f8] hover:bg-white focus:bg-white border border-[#d4d4d8] hover:border-[#b4b5ba] focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/20 rounded-xl px-3.5 pr-10 text-sm text-[#161820] placeholder:text-[#777982] focus:outline-none transition-colors duration-150"
                 />
                 {password.length > 0 && (
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    className="w-8 h-8 flex items-center justify-center rounded-lg absolute right-1.5 top-1/2 -translate-y-1/2 text-[#777982] hover:text-[#161820] hover:bg-[#efeff1] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c8fa37]/70"
+                    className="w-8 h-8 flex items-center justify-center rounded-lg absolute right-1.5 top-1/2 -translate-y-1/2 text-[#777982] hover:text-[#161820] hover:bg-[#efeff1] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669]/60"
                   >
                     {showPassword ? (
                       <EyeOff className="w-4 h-4 stroke-[1.9]" />
@@ -318,11 +318,11 @@ export default function RecipientCard({ transferId }: RecipientCardProps) {
             <button
               type="submit"
               disabled={unlocking || !password.trim()}
-              className="w-full h-12 px-5 bg-[#c8fa37] hover:bg-[#d4ff52] active:scale-[0.99] text-[#161820] font-semibold text-[14.5px] tracking-tight rounded-xl shadow-cta inline-flex items-center justify-center gap-2 transition-all duration-150 disabled:opacity-45 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c8fa37] focus-visible:ring-offset-2 focus-visible:ring-offset-white whitespace-nowrap"
+              className="w-full h-12 px-5 bg-[#059669] hover:bg-[#047857] active:scale-[0.99] text-white font-semibold text-[14.5px] tracking-tight rounded-xl shadow-cta inline-flex items-center justify-center gap-2 transition-all duration-150 disabled:opacity-45 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 focus-visible:ring-offset-white whitespace-nowrap"
             >
               {unlocking ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin text-[#090a0d]" />
+                  <Loader2 className="w-4 h-4 animate-spin text-white" />
                   <span>Unlocking...</span>
                 </>
               ) : (
@@ -372,10 +372,10 @@ export default function RecipientCard({ transferId }: RecipientCardProps) {
                         onClick={() => handleDownloadFile(file.id, file.name)}
                         aria-label={`Download ${file.name}`}
                         title={`Download ${file.name}`}
-                        className="w-10 h-10 sm:w-9 sm:h-9 flex items-center justify-center rounded-xl bg-[#161820] hover:bg-[#c8fa37] text-white hover:text-[#161820] active:scale-95 transition-all duration-150 flex-shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c8fa37] disabled:opacity-60"
+                        className="w-10 h-10 sm:w-9 sm:h-9 flex items-center justify-center rounded-xl bg-[#161820] hover:bg-[#059669] text-white active:scale-95 transition-all duration-150 flex-shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] disabled:opacity-60"
                       >
                         {isDownloadingThis ? (
-                          <Loader2 className="w-4 h-4 animate-spin text-[#c8fa37]" />
+                          <Loader2 className="w-4 h-4 animate-spin text-white" />
                         ) : (
                           <Download className="w-4 h-4 stroke-[2]" />
                         )}
@@ -392,11 +392,11 @@ export default function RecipientCard({ transferId }: RecipientCardProps) {
                 type="button"
                 disabled={downloadingZip || metadata.isExpired}
                 onClick={handleDownloadAllZip}
-                className="w-full h-12 px-5 bg-[#c8fa37] hover:bg-[#d4ff52] active:scale-[0.99] text-[#161820] font-semibold text-[14.5px] tracking-tight rounded-xl shadow-cta inline-flex items-center justify-center gap-2 transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c8fa37] focus-visible:ring-offset-2 focus-visible:ring-offset-white whitespace-nowrap"
+                className="w-full h-12 px-5 bg-[#059669] hover:bg-[#047857] active:scale-[0.99] text-white font-semibold text-[14.5px] tracking-tight rounded-xl shadow-cta inline-flex items-center justify-center gap-2 transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 focus-visible:ring-offset-white whitespace-nowrap"
               >
                 {downloadingZip ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin text-[#090a0d]" />
+                    <Loader2 className="w-4 h-4 animate-spin text-white" />
                     <span>Preparing ZIP archive...</span>
                   </>
                 ) : (
@@ -414,11 +414,11 @@ export default function RecipientCard({ transferId }: RecipientCardProps) {
               <div className="text-center">
                 <Link
                   href="/"
-                  className="inline-flex items-center gap-1 text-xs text-[#777982] hover:text-[#161820] transition-colors rounded-md px-1 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c8fa37]/70"
+                  className="inline-flex items-center gap-1 text-xs text-[#777982] hover:text-[#161820] transition-colors rounded-md px-1 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669]/60"
                 >
                   <span>Need to send files?</span>
-                  <span className="text-[#c8fa37] font-medium hover:underline underline-offset-4">
-                    Use Wirefransfe
+                  <span className="text-[#047857] font-semibold hover:underline underline-offset-4">
+                    Use WireTransfer
                   </span>
                 </Link>
               </div>

@@ -3,7 +3,6 @@ import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import NetworkGridBackground from '@/components/NetworkGridBackground';
 import Link from 'next/link';
-import Image from 'next/image';
 import { LockKeyhole } from 'lucide-react';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -21,10 +20,10 @@ const jetBrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Wirefransfe — Fast & Secure Ephemeral File Sharing',
+  title: 'WireTransfer — Fast & Secure Ephemeral File Sharing',
   description: 'Share files seamlessly up to 5GB with optional password protection and custom expiration times.',
   icons: {
-    icon: '/wirefransfe-logo-original.png',
+    icon: '/wiretransfer-icon.svg',
   },
 };
 
@@ -36,30 +35,48 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${plusJakartaSans.variable} ${jetBrainsMono.variable}`}
+      className={`${plusJakartaSans.variable} ${jetBrainsMono.variable}`}
     >
-        <body className="bg-white text-[#161820] min-h-screen flex flex-col justify-between font-sans selection:bg-[#c8fa37] selection:text-[#161820] overflow-x-hidden">
+        <body className="bg-white text-[#161820] min-h-screen flex flex-col justify-between font-sans selection:bg-[#059669] selection:text-white overflow-x-hidden">
         <NetworkGridBackground />
 
         {/* Clean Top Navigation Bar */}
         <header className="relative z-20 w-full max-w-6xl mx-auto px-5 sm:px-8 pt-6 pb-2 flex items-center justify-between gap-6">
           <Link
             href="/"
-            className="inline-flex items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c8fa37]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-white whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2.5 group rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white whitespace-nowrap shrink-0"
           >
-            <Image
-              src="/wirefransfe-logo-header.png"
-              alt="Wirefransfe"
-              width={633}
-              height={121}
-              priority
-              className="h-10 w-auto sm:h-12 object-contain"
-            />
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#161820] shadow-sm transition-transform duration-150 group-hover:scale-[1.03]">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                className="h-5 w-5"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4.5 8.5L8.5 17.5L12 10.5L15.5 17.5L19.5 7.5"
+                  stroke="#ffffff"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M16 6.5H20.25V10.75"
+                  stroke="#10b981"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
+            <span className="text-[18px] sm:text-[19px] font-bold tracking-tight text-[#161820] leading-none">
+              Wire<span className="text-[#059669]">Transfer</span>
+            </span>
           </Link>
 
           <div className="inline-flex items-center gap-2 text-xs text-[#161820] whitespace-nowrap shrink-0">
-            <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[#c8fa37]/25 bg-[#c8fa37]/10">
-              <LockKeyhole className="h-3.5 w-3.5 text-[#c8fa37]" strokeWidth={2.2} />
+            <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[#059669]/25 bg-[#059669]/10">
+              <LockKeyhole className="h-3.5 w-3.5 text-[#047857]" strokeWidth={2.2} />
             </span>
             <span className="hidden sm:inline">End-to-end encrypted</span>
             <span className="sm:hidden">Encrypted</span>
@@ -74,7 +91,7 @@ export default function RootLayout({
         {/* Quiet Footer */}
         <footer className="relative z-20 w-full px-5 py-5 text-center text-xs text-[#777982]">
           <p className="tracking-wide">
-            Copyright 2026 Wirefransfe | All Right Reserved
+            Copyright 2026 WireTransfer | All Rights Reserved
           </p>
         </footer>
       </body>
