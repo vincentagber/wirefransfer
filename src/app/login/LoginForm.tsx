@@ -52,7 +52,7 @@ export default function LoginForm({ nextPath, authError }: LoginFormProps) {
     <div className="w-full max-w-[440px] animate-subtle-in">
       <Link
         href="/plans"
-        className="mb-6 inline-flex items-center gap-2 rounded-lg text-sm font-medium text-[#002342] transition-colors hover:text-[#002342] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073b9]/60"
+        className="mb-6 inline-flex items-center gap-2 rounded-lg text-sm font-medium text-[#002342] transition-colors hover:text-[#0073b9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0073b9]/60"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         Back to plans
