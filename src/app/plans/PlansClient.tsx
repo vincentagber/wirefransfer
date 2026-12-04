@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, Check, Crown, CreditCard, Loader2, Wallet } from 'lucide-react';
+import { ArrowLeft, Check, Crown, CreditCard, Loader2 } from 'lucide-react';
 import { formatBytes } from '@/lib/formatters';
 import type { BachsCurrencyCode } from '@/lib/currencies';
 import {
@@ -28,9 +28,11 @@ export default function PlansClient({
   const [errorMessage, setErrorMessage] = useState<string | null>(
     billingError ? 'We could not load your plan. Please refresh and try again.' : null
   );
-  const [oneTimeCurrency, setOneTimeCurrency] = useState<BachsCurrencyCode>(DEFAULT_RECURRING_CURRENCY);
+  const [selectedCurrency, setSelectedCurrency] = useState<BachsCurrencyCode>(DEFAULT_RECURRING_CURRENCY);
   const proPlan = PLANS.pro;
-  const oneTimePrice = getOneTimePrice(proPlan, oneTimeCurrency);
+  const selectedPrice = getOneTimePrice(proPlan, selectedCurrency);
+  const isRecurringCurrency = selectedCurrency === DEFAULT_RECURRING_CURRENCY;
+  const checkoutType = isRecurringCurrency ? 'subscription' : 'one_time';
 
   const startCheckout = async (type: 'subscription' | 'one_time', currency: BachsCurrencyCode) => {
     if (!email) {
@@ -108,6 +110,43 @@ export default function PlansClient({
         </div>
       )}
 
+      <div className="mx-auto mb-6 max-w-[920px]">
+        <div
+          aria-label="Plan currency"
+          className="flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-[#e4e4e7] bg-white p-1 [scrollbar-width:thin]"
+          role="radiogroup"
+        >
+          <span className="shrink-0 pl-3 text-xs font-medium text-[#555761]">
+            Currency
+          </span>
+          {Object.values(BACHS_CURRENCIES).map((currency) => {
+            const isSelected = currency.code === selectedCurrency;
+            return (
+              <label
+                key={currency.code}
+                className={`relative inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-medium transition-colors ${
+                  isSelected
+                    ? 'bg-[#161820] text-white shadow-sm'
+                    : 'text-[#555761] hover:bg-[#f7f7f8] hover:text-[#161820]'
+                }`}
+              >
+                <input
+                  className="peer sr-only"
+                  type="radio"
+                  name="plan-currency"
+                  value={currency.code}
+                  checked={isSelected}
+                  onChange={() => setSelectedCurrency(currency.code)}
+                />
+                <span aria-hidden="true">{currency.flag}</span>
+                <span>{currency.code}</span>
+                <span className="pointer-events-none absolute inset-0 rounded-full peer-focus-visible:ring-2 peer-focus-visible:ring-[#059669] peer-focus-visible:ring-offset-1" />
+              </label>
+            );
+          })}
+        </div>
+      </div>
+
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
         <section
           aria-labelledby="free-plan-title"
@@ -155,11 +194,15 @@ export default function PlansClient({
             <h2 id="pro-plan-title" className="mt-1 text-lg font-semibold tracking-tight">
               {PLANS.pro.name}
             </h2>
-            <p className="mt-3 flex items-baseline gap-1">
+            <p aria-live="polite" className="mt-3 flex items-baseline gap-1">
               <span className="text-3xl font-semibold tracking-tight">
-                ${PLANS.pro.priceUsd}
+                {selectedPrice
+                  ? `${selectedPrice.symbol}${selectedPrice.amount.toLocaleString()}`
+                  : '—'}
               </span>
-              <span className="text-sm text-[#777982]">/ month</span>
+              <span className="text-sm text-[#777982]">
+                {isRecurringCurrency ? '/ month' : 'one-time'}
+              </span>
             </p>
           </div>
 
@@ -172,8 +215,13 @@ export default function PlansClient({
 
           <button
             type="button"
-            onClick={() => startCheckout('subscription', 'USD')}
-            disabled={isStartingCheckout || billingError || currentPlan === 'pro'}
+            onClick={() => startCheckout(checkoutType, selectedCurrency)}
+            disabled={
+              isStartingCheckout ||
+              billingError ||
+              currentPlan === 'pro' ||
+              !selectedPrice
+            }
             className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#059669] px-4 text-sm font-semibold text-white shadow-cta transition-colors hover:bg-[#047857] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-55"
           >
             {isStartingCheckout ? (
@@ -186,113 +234,19 @@ export default function PlansClient({
             ) : (
               <>
                 <CreditCard className="h-4 w-4" aria-hidden="true" />
-                'Choose Pro (USD)'
+                Choose Pro ({selectedCurrency})
               </>
             )}
           </button>
           <p className="mt-3 text-center text-[11px] leading-relaxed text-[#777982]">
-            Secure recurring checkout powered by Bachs.
+            Secure {isRecurringCurrency ? 'recurring' : 'one-time'} checkout powered by Bachs.
           </p>
         </section>
       </div>
 
-      <section
-        aria-labelledby="one-time-title"
-        className="mx-auto mb-8 max-w-[740px] rounded-2xl border border-[#d4d4d8] bg-white p-6 sm:p-8 shadow-[0_12px_36px_-24px_rgba(22,24,32,0.12)]"
-      >
-        <div className="mb-6 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-          <div>
-            <h3 id="one-time-title" className="text-sm font-semibold uppercase tracking-[0.12em] text-[#047857]">
-              One-time payment
-            </h3>
-            <p className="mt-1 text-sm leading-relaxed text-[#555761]">
-              Pay once in your local currency. Cards, bank transfers &amp; mobile money.
-            </p>
-          </div>
-          <div
-            aria-live="polite"
-            className="flex shrink-0 flex-col items-start gap-0.5 sm:items-end"
-          >
-            <span className="text-2xl font-semibold tabular-nums tracking-tight text-[#161820]">
-              {oneTimePrice
-                ? `${oneTimePrice.symbol}${oneTimePrice.amount.toLocaleString()}`
-                : '—'}
-            </span>
-            <span className="text-[11px] text-[#777982]">
-              {oneTimeCurrency} · one-time
-            </span>
-          </div>
-        </div>
-
-        <div className="min-w-0">
-          <p className="mb-2 text-xs font-medium text-[#555761]">Currency</p>
-          <div
-            aria-label="Payment currency"
-            className="flex max-w-full gap-1 overflow-x-auto rounded-full border border-[#e4e4e7] bg-[#f7f7f8] p-1 [scrollbar-width:thin]"
-            role="radiogroup"
-          >
-            {Object.values(BACHS_CURRENCIES).map((currency) => {
-              const isSelected = currency.code === oneTimeCurrency;
-              return (
-                <label
-                  key={currency.code}
-                  className={`relative inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-medium transition-colors ${
-                    isSelected
-                      ? 'bg-[#161820] text-white shadow-sm'
-                      : 'text-[#555761] hover:bg-white hover:text-[#161820]'
-                  }`}
-                >
-                  <input
-                    className="peer sr-only"
-                    type="radio"
-                    name="one-time-currency"
-                    value={currency.code}
-                    checked={isSelected}
-                    onChange={() => setOneTimeCurrency(currency.code)}
-                  />
-                  <span aria-hidden="true">{currency.flag}</span>
-                  <span>{currency.code}</span>
-                  <span className="pointer-events-none absolute inset-0 rounded-full peer-focus-visible:ring-2 peer-focus-visible:ring-[#059669] peer-focus-visible:ring-offset-1" />
-                </label>
-              );
-            })}
-          </div>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => startCheckout('one_time', oneTimeCurrency)}
-          disabled={
-            isStartingCheckout ||
-            billingError ||
-            currentPlan === 'pro' ||
-            !oneTimePrice
-          }
-          className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#059669] px-4 py-3 text-sm font-semibold text-white shadow-cta transition-colors hover:bg-[#047857] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-55 sm:mt-0"
-        >
-          <Wallet className="h-4 w-4" aria-hidden="true" />
-          {isStartingCheckout ? (
-            'Processing…'
-          ) : oneTimePrice ? (
-            <>
-              Pay{' '}
-              <span className="font-bold">
-                {oneTimePrice.symbol}{oneTimePrice.amount.toLocaleString()}
-              </span>{' '}
-              once
-            </>
-          ) : (
-            '—'
-          )}
-        </button>
-        <p className="mt-5 text-[11px] leading-relaxed text-[#777982]">
-          One-time payments are not recurring subscriptions. Recurring billing is available in USD
-          through Bachs; local-currency recurring requires Bachs to enable it for your account.
-        </p>
-      </section>
-
       <p className="mx-auto mt-6 max-w-[700px] text-center text-xs leading-relaxed text-[#777982]">
-        Pro access starts after Bachs confirms your subscription. You can close checkout without
+        Pro access starts after Bachs confirms your{' '}
+        {isRecurringCurrency ? 'subscription' : 'one-time payment'}. You can close checkout without
         being charged.
       </p>
     </div>
