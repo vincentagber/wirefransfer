@@ -11,6 +11,7 @@ A modern, high-performance, dark-mode file transfer web application built with *
 - **🎨 Exact Aesthetic Replica**: Dark mode glassmorphism UI over a stylized night Earth orbit view with glowing city lights and atmospheric curvature.
 - **📁 File Management**:
   - Drag-and-drop or file picker upload.
+  - Upgrade prompt for individual files larger than 3 GB; oversized files are not added to the transfer.
   - Multi-format support: Excel (`.xlsx`, `.xls`, `.csv`), PDFs, Word Documents (`.docx`), Vectors (`.svg`, images), Archives (`.zip`), Videos, Audio, Code.
   - Custom file type badges with tailored color codes (e.g. Green XLSX, Red PDF, Blue DOCX, Slate SVG, Purple ZIP).
   - Dynamic file size calculation and truncation of long filenames.

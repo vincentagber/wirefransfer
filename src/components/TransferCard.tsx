@@ -18,9 +18,10 @@ import FileList from './FileList';
 import FileDropzone from './FileDropzone';
 import TransferSuccess from './TransferSuccess';
 import UploadProgressBar from './UploadProgressBar';
+import UpgradePromptModal from './UpgradePromptModal';
 import { FileItemMeta, ExpiryOption } from '@/lib/types';
 import { formatBytes, formatExpiryLabel } from '@/lib/formatters';
-import { validateTransferFiles } from '@/lib/file-utils';
+import { MAX_FREE_FILE_SIZE_BYTES, validateTransferFiles } from '@/lib/file-utils';
 import { copyTextToClipboard } from '@/lib/clipboard';
 import {
   readFileAsBase64WithProgress,
@@ -82,6 +83,7 @@ export default function TransferCard() {
   const [isCardDragOver, setIsCardDragOver] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [upgradePromptFile, setUpgradePromptFile] = useState<{ name: string } | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
@@ -124,6 +126,12 @@ export default function TransferCard() {
 
     const fileArray = Array.from(selectedFiles);
     if (fileArray.length === 0) return;
+
+    const oversizedFile = fileArray.find((file) => file.size > MAX_FREE_FILE_SIZE_BYTES);
+    if (oversizedFile) {
+      setUpgradePromptFile({ name: oversizedFile.name });
+      return;
+    }
 
     const batchTotalBytes = fileArray.reduce((sum, f) => sum + (f.size || 0), 0);
     let completedBytes = 0;
@@ -549,6 +557,13 @@ export default function TransferCard() {
       </section>
 
       {/* Clipboard Copy Toast Notification */}
+      {upgradePromptFile && (
+        <UpgradePromptModal
+          fileName={upgradePromptFile.name}
+          onClose={() => setUpgradePromptFile(null)}
+        />
+      )}
+
       {toastMessage && (
         <div className="fixed bottom-12 inset-x-0 z-50 flex justify-center px-4 pointer-events-none">
           <div

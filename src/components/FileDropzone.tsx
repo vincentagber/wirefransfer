@@ -93,7 +93,9 @@ export default function FileDropzone({ onFilesSelected }: FileDropzoneProps) {
         <p className="text-xs text-[#777982] mt-1.5">
           Any format
           <span className="mx-1.5 text-[#b4b5ba]" aria-hidden="true">·</span>
-          Up to <span className="font-medium tabular-nums text-[#555761]">5 GB</span> per transfer
+          <span className="font-medium tabular-nums text-[#555761]">3 GB</span> per file
+          <span className="mx-1.5 text-[#b4b5ba]" aria-hidden="true">·</span>
+          <span className="font-medium tabular-nums text-[#555761]">5 GB</span> per transfer
         </p>
       </button>
     </div>

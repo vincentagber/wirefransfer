@@ -2,6 +2,7 @@ import { TransferValidationResult } from './types';
 
 export const MAX_TOTAL_SIZE_BYTES = 5 * 1024 * 1024 * 1024; // 5 GB (Pro Tier)
 export const MAX_FREE_SIZE_BYTES = 2 * 1024 * 1024 * 1024; // 2 GB (Free)
+export const MAX_FREE_FILE_SIZE_BYTES = 3 * 1024 * 1024 * 1024; // 3 GB per file
 export const MAX_FILE_COUNT = 100;
 
 export interface FileTypeInfo {
