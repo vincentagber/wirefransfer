@@ -180,7 +180,7 @@ export default function RootLayout({
                 </div>
               </nav>
             </div>
-            <p className="border-b border-white/10 py-5 text-center text-xs tracking-wide text-slate-400 sm:text-left">
+            <p className="border-b border-white/10 py-5 text-center text-xs tracking-wide text-slate-400">
               © 2026 WireTransfer. All rights reserved.
             </p>
             <Link
