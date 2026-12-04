@@ -97,6 +97,7 @@ export function getTransferMetadata(id: string): TransferMetadataResponse | null
     hasPassword: transfer.hasPassword,
     downloadCount: transfer.downloadCount,
     isExpired,
+    downloadAllAvailable: true,
   };
 }
 

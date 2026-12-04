@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getAllTransferFiles, checkTransferPassword, getTransferMetadata } from '@/lib/storage';
 import JSZip from 'jszip';
+import { getStoredTransfer, isPersistentTransferStorageConfigured } from '@/lib/r2-transfer-store';
 
 interface Params {
   params: {
@@ -13,6 +14,16 @@ export async function GET(req: NextRequest, { params }: Params) {
     const { id } = params;
     const searchParams = req.nextUrl.searchParams;
     const password = searchParams.get('pwd') || undefined;
+
+    if (isPersistentTransferStorageConfigured()) {
+      const stored = await getStoredTransfer(id);
+      if (stored) {
+        return NextResponse.json(
+          { error: 'Download files individually for this large-file transfer.' },
+          { status: 501 }
+        );
+      }
+    }
 
     // Verify password
     const pwdCheck = await checkTransferPassword(id, password);

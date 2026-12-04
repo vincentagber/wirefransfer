@@ -43,7 +43,6 @@ export default function RecipientCard({ transferId }: RecipientCardProps) {
   const [isUnlocked, setIsUnlocked] = useState(false);
   const [unlocking, setUnlocking] = useState(false);
   const [downloadingZip, setDownloadingZip] = useState(false);
-  const [downloadingFileId, setDownloadingFileId] = useState<string | null>(null);
 
   const fetchMetadata = useCallback(async () => {
     setLoading(true);
@@ -98,34 +97,18 @@ export default function RecipientCard({ transferId }: RecipientCardProps) {
     }
   };
 
-  const handleDownloadFile = async (fileId: string, fileName: string) => {
-    setDownloadingFileId(fileId);
+  const handleDownloadFile = (fileId: string) => {
     setError(null);
-    try {
-      const downloadUrl = `/api/transfers/${transferId}/download/${fileId}${
-        password ? `?pwd=${encodeURIComponent(password)}` : ''
-      }`;
-
-      const res = await fetch(downloadUrl);
-      if (!res.ok) {
-        const errData = await res.json();
-        throw new Error(errData.error || 'Download failed');
-      }
-
-      const blob = await res.blob();
-      const url = window.URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = fileName;
-      document.body.appendChild(a);
-      a.click();
-      window.URL.revokeObjectURL(url);
-      document.body.removeChild(a);
-    } catch (err: any) {
-      setError(err.message || 'Failed to download file');
-    } finally {
-      setDownloadingFileId(null);
-    }
+    const downloadUrl = `/api/transfers/${transferId}/download/${fileId}${
+      password ? `?pwd=${encodeURIComponent(password)}` : ''
+    }`;
+    const link = document.createElement('a');
+    link.href = downloadUrl;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
   };
 
   const handleDownloadAllZip = async () => {
@@ -343,8 +326,6 @@ export default function RecipientCard({ transferId }: RecipientCardProps) {
               >
                 {metadata.files.map((file) => {
                   const { base, ext } = splitFileName(file.name);
-                  const isDownloadingThis = downloadingFileId === file.id;
-
                   return (
                     <div
                       key={file.id}
@@ -368,17 +349,13 @@ export default function RecipientCard({ transferId }: RecipientCardProps) {
 
                       <button
                         type="button"
-                        disabled={isDownloadingThis}
-                        onClick={() => handleDownloadFile(file.id, file.name)}
+                        disabled={metadata.isExpired}
+                        onClick={() => handleDownloadFile(file.id)}
                         aria-label={`Download ${file.name}`}
                         title={`Download ${file.name}`}
                         className="w-10 h-10 sm:w-9 sm:h-9 flex items-center justify-center rounded-xl bg-[#161820] hover:bg-[#059669] text-white active:scale-95 transition-all duration-150 flex-shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] disabled:opacity-60"
                       >
-                        {isDownloadingThis ? (
-                          <Loader2 className="w-4 h-4 animate-spin text-white" />
-                        ) : (
-                          <Download className="w-4 h-4 stroke-[2]" />
-                        )}
+                        <Download className="w-4 h-4 stroke-[2]" />
                       </button>
                     </div>
                   );
@@ -388,6 +365,7 @@ export default function RecipientCard({ transferId }: RecipientCardProps) {
 
             {/* Primary Action: Download All as ZIP */}
             <div className="pt-4 border-t border-[#d4d4d8]/70 flex flex-col gap-3">
+              {metadata.downloadAllAvailable !== false && (
               <button
                 type="button"
                 disabled={downloadingZip || metadata.isExpired}
@@ -410,6 +388,7 @@ export default function RecipientCard({ transferId }: RecipientCardProps) {
                   </>
                 )}
               </button>
+              )}
 
               <div className="text-center">
                 <Link

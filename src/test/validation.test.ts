@@ -26,7 +26,23 @@ describe('validation and file utilities', () => {
       ];
       const result = validateTransferFiles(oversizedFiles);
       expect(result.valid).toBe(false);
-      expect(result.error).toContain('exceeds the 5GB limit');
+      expect(result.error).toContain('exceeds the 5 GB limit');
+    });
+
+    it('allows Pro files up to 20 GB but not above the per-file limit', () => {
+      expect(
+        validateTransferFiles(
+          [{ name: 'large-video.mp4', size: 20 * 1024 ** 3 }],
+          'pro'
+        ).valid
+      ).toBe(true);
+
+      const result = validateTransferFiles(
+        [{ name: 'too-large-video.mp4', size: 20 * 1024 ** 3 + 1 }],
+        'pro'
+      );
+      expect(result.valid).toBe(false);
+      expect(result.error).toContain('20 GB require an upgrade');
     });
 
     it('rejects transfers with more than 100 files', () => {

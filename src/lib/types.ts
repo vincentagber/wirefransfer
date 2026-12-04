@@ -39,6 +39,7 @@ export interface TransferMetadataResponse {
   hasPassword: boolean;
   downloadCount: number;
   isExpired: boolean;
+  downloadAllAvailable?: boolean;
 }
 
 export interface CreateTransferPayload {

@@ -1,9 +1,9 @@
 import { TransferValidationResult } from './types';
+import { PlanId, PLANS } from './plans';
 
-export const MAX_TOTAL_SIZE_BYTES = 5 * 1024 * 1024 * 1024; // 5 GB (Pro Tier)
-export const MAX_FREE_SIZE_BYTES = 2 * 1024 * 1024 * 1024; // 2 GB (Free)
-export const MAX_FREE_FILE_SIZE_BYTES = 3 * 1024 * 1024 * 1024; // 3 GB per file
-export const MAX_FILE_COUNT = 100;
+export const MAX_TOTAL_SIZE_BYTES = PLANS.free.maxTransferSizeBytes;
+export const MAX_FREE_FILE_SIZE_BYTES = PLANS.free.maxFileSizeBytes;
+export const MAX_FILE_COUNT = PLANS.free.maxFileCount;
 
 export interface FileTypeInfo {
   extension: string;
@@ -142,21 +142,39 @@ export function getFileTypeInfo(fileName: string, mimeType = ''): FileTypeInfo {
 /**
  * Validate files against size and count limits
  */
-export function validateTransferFiles(files: Array<{ name: string; size: number }>): TransferValidationResult {
+export function validateTransferFiles(
+  files: Array<{ name: string; size: number }>,
+  plan: PlanId = 'free'
+): TransferValidationResult {
   if (!files || files.length === 0) {
     return { valid: false, error: 'Please select at least one file to transfer.' };
   }
 
-  if (files.length > MAX_FILE_COUNT) {
-    return { valid: false, error: `Maximum of ${MAX_FILE_COUNT} files allowed per transfer.` };
+  const limits = PLANS[plan];
+  if (files.length > limits.maxFileCount) {
+    return {
+      valid: false,
+      error: `Maximum of ${limits.maxFileCount} files allowed per transfer.`,
+    };
+  }
+
+  const oversizedFile = files.find((file) => file.size > limits.maxFileSizeBytes);
+  if (oversizedFile) {
+    return {
+      valid: false,
+      error: `Files over ${(limits.maxFileSizeBytes / 1024 ** 3).toFixed(0)} GB require an upgrade.`,
+    };
   }
 
   const totalSize = files.reduce((acc, f) => acc + (f.size || 0), 0);
 
-  if (totalSize > MAX_TOTAL_SIZE_BYTES) {
+  if (totalSize > limits.maxTransferSizeBytes) {
     return {
       valid: false,
-      error: `Total transfer size (${(totalSize / (1024 * 1024 * 1024)).toFixed(2)} GB) exceeds the 5GB limit.`,
+      error: `Total transfer size (${(totalSize / 1024 ** 3).toFixed(2)} GB) exceeds the ${(
+        limits.maxTransferSizeBytes /
+        1024 ** 3
+      ).toFixed(0)} GB limit.`,
     };
   }
 

@@ -19,16 +19,14 @@ import FileDropzone from './FileDropzone';
 import TransferSuccess from './TransferSuccess';
 import UploadProgressBar from './UploadProgressBar';
 import UpgradePromptModal from './UpgradePromptModal';
-import { FileItemMeta, ExpiryOption } from '@/lib/types';
+import type { FileItemMeta, ExpiryOption } from '@/lib/types';
 import { formatBytes, formatExpiryLabel } from '@/lib/formatters';
 import { MAX_FREE_FILE_SIZE_BYTES, validateTransferFiles } from '@/lib/file-utils';
 import { copyTextToClipboard } from '@/lib/clipboard';
-import {
-  readFileAsBase64WithProgress,
-  uploadTransferWithProgress,
-  UploadProgressState,
-  calculateProgressPercentage,
-} from '@/lib/upload';
+import type { UploadProgressState } from '@/lib/upload';
+import { uploadR2Transfer } from '@/lib/r2-upload';
+import type { PlanId } from '@/lib/plans';
+import { PLANS } from '@/lib/plans';
 
 // Sample demo files for instant 1-click preview
 const DEMO_FILES: FileItemMeta[] = [
@@ -70,20 +68,30 @@ const INITIAL_PROGRESS: UploadProgressState = {
   totalBytes: 0,
 };
 
+interface StagedFile extends FileItemMeta {
+  sourceFile: File;
+}
+
 export default function TransferCard() {
-  const [files, setFiles] = useState<FileItemMeta[]>([]);
+  const [files, setFiles] = useState<StagedFile[]>([]);
   const [expiresIn, setExpiresIn] = useState<ExpiryOption>('1-week');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [isReadingFiles, setIsReadingFiles] = useState(false);
   const [isTransferring, setIsTransferring] = useState(false);
+  const [isCheckingPlan, setIsCheckingPlan] = useState(false);
   const [uploadProgress, setUploadProgress] = useState<UploadProgressState>(INITIAL_PROGRESS);
   const [createdTransferId, setCreatedTransferId] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isCardDragOver, setIsCardDragOver] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
-  const [upgradePromptFile, setUpgradePromptFile] = useState<{ name: string } | null>(null);
+  const [upgradePromptFile, setUpgradePromptFile] = useState<{
+    name: string;
+    limitType: 'file' | 'transfer';
+  } | null>(null);
+  const [pendingUpgradeFiles, setPendingUpgradeFiles] = useState<File[] | null>(null);
+  const [planCheckMessage, setPlanCheckMessage] = useState<string | null>(null);
+  const [currentPlan, setCurrentPlan] = useState<PlanId>('free');
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
@@ -98,9 +106,44 @@ export default function TransferCard() {
     };
   }, []);
 
+  const refreshPlan = async (): Promise<PlanId> => {
+    const response = await fetch('/api/billing/status');
+    const data: { plan?: PlanId; error?: string } = await response.json();
+    if (!response.ok || (data.plan !== 'free' && data.plan !== 'pro')) {
+      throw new Error(data.error || 'Could not verify your plan.');
+    }
+    setCurrentPlan(data.plan);
+    if (data.plan === 'free' && (expiresIn === '2-weeks' || expiresIn === '1-month')) {
+      setExpiresIn('1-week');
+    }
+    return data.plan;
+  };
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/billing/status')
+      .then(async (response) => {
+        const data: { plan?: PlanId } = await response.json();
+        if (active && response.ok && (data.plan === 'free' || data.plan === 'pro')) {
+          setCurrentPlan(data.plan);
+          if (data.plan === 'free') {
+            setExpiresIn((value) =>
+              value === '2-weeks' || value === '1-month' ? '1-week' : value
+            );
+          }
+        }
+      })
+      .catch((error) => {
+        console.error('Unable to load current plan:', error);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const totalSize = files.reduce((acc, f) => acc + f.size, 0);
   const fileCount = files.length;
-  const isBusy = isTransferring || isReadingFiles;
+  const isBusy = isTransferring || isCheckingPlan;
 
   const handleRemoveFile = (id: string) => {
     if (isBusy) return;
@@ -116,73 +159,104 @@ export default function TransferCard() {
 
   const handleLoadDemo = () => {
     if (isBusy) return;
-    setFiles(DEMO_FILES);
+    const sampleFiles = DEMO_FILES.map((demo) => {
+      const seed = Uint8Array.from(atob(demo.bufferBase64 || ''), (character) =>
+        character.charCodeAt(0)
+      );
+      const bytes = new Uint8Array(demo.size);
+      for (let index = 0; index < bytes.length; index += 1) {
+        bytes[index] = seed[index % seed.length];
+      }
+      const sourceFile = new File([bytes], demo.name, { type: demo.type });
+      return { ...demo, bufferBase64: undefined, sourceFile };
+    });
+    setFiles(sampleFiles);
     setErrorMessage(null);
   };
 
-  const handleFilesSelected = async (selectedFiles: FileList | File[]) => {
-    if (isBusy) return;
+  const handleFilesSelected = async (
+    selectedFiles: FileList | File[],
+    planOverride?: PlanId
+  ) => {
+    if (isTransferring || (isCheckingPlan && !planOverride)) return;
     setErrorMessage(null);
 
     const fileArray = Array.from(selectedFiles);
     if (fileArray.length === 0) return;
+    const additions: StagedFile[] = fileArray.map((file) => ({
+      id: `file_${crypto.randomUUID()}`,
+      name: file.name,
+      size: file.size,
+      type: file.type || 'application/octet-stream',
+      sourceFile: file,
+    }));
+    const combined = [...files, ...additions];
 
-    const oversizedFile = fileArray.find((file) => file.size > MAX_FREE_FILE_SIZE_BYTES);
-    if (oversizedFile) {
-      setUpgradePromptFile({ name: oversizedFile.name });
+    let plan = planOverride ?? currentPlan;
+    const freeValidation = validateTransferFiles(combined, 'free');
+    const requiresUpgrade =
+      !freeValidation.valid &&
+      (combined.some((file) => file.size > MAX_FREE_FILE_SIZE_BYTES) ||
+        combined.reduce((total, file) => total + file.size, 0) >
+          PLANS.free.maxTransferSizeBytes);
+
+    if (requiresUpgrade && plan === 'free') {
+      setIsCheckingPlan(true);
+      try {
+        plan = await refreshPlan();
+      } catch (error) {
+        setErrorMessage(
+          error instanceof Error ? error.message : 'Could not verify your plan.'
+        );
+        return;
+      } finally {
+        setIsCheckingPlan(false);
+      }
+    }
+
+    const validation = validateTransferFiles(combined, plan);
+    if (!validation.valid) {
+      const oversizedFile = fileArray.find(
+        (file) => file.size > MAX_FREE_FILE_SIZE_BYTES
+      );
+      if (plan === 'free' && requiresUpgrade) {
+        setPendingUpgradeFiles(fileArray);
+        setPlanCheckMessage(null);
+        setUpgradePromptFile({
+          name: oversizedFile?.name ?? `${fileArray.length} selected files`,
+          limitType: oversizedFile ? 'file' : 'transfer',
+        });
+        return;
+      }
+      setErrorMessage(validation.error || 'Invalid file selection');
       return;
     }
 
-    const batchTotalBytes = fileArray.reduce((sum, f) => sum + (f.size || 0), 0);
-    let completedBytes = 0;
+    setFiles(combined);
+  };
 
-    setIsReadingFiles(true);
-    setUploadProgress({
-      phase: 'reading',
-      percentage: 0,
-      loadedBytes: 0,
-      totalBytes: batchTotalBytes,
-    });
-
-    const newFileMetas: FileItemMeta[] = [];
-
+  const handleCheckPlan = async () => {
+    setIsCheckingPlan(true);
+    setPlanCheckMessage(null);
     try {
-      for (const file of fileArray) {
-        try {
-          const base64 = await readFileAsBase64WithProgress(file, (loaded) => {
-            const totalLoaded = completedBytes + loaded;
-            setUploadProgress({
-              phase: 'reading',
-              percentage: calculateProgressPercentage(totalLoaded, batchTotalBytes, true),
-              loadedBytes: totalLoaded,
-              totalBytes: batchTotalBytes,
-            });
-          });
-          completedBytes += file.size || 0;
-          newFileMetas.push({
-            id: `file_${Date.now()}_${Math.random().toString(36).substring(2, 8)}`,
-            name: file.name,
-            size: file.size,
-            type: file.type || 'application/octet-stream',
-            bufferBase64: base64,
-          });
-        } catch (err) {
-          console.error('Error reading file:', file.name, err);
-          completedBytes += file.size || 0;
-        }
-      }
-
-      const combined = [...files, ...newFileMetas];
-      const validation = validateTransferFiles(combined);
-      if (!validation.valid) {
-        setErrorMessage(validation.error || 'Invalid file selection');
+      const plan = await refreshPlan();
+      if (plan !== 'pro') {
+        setPlanCheckMessage(
+          'Pro is not active yet. If checkout is complete, wait for Bachs to confirm it and check again.'
+        );
         return;
       }
 
-      setFiles(combined);
+      const pendingFiles = pendingUpgradeFiles;
+      setUpgradePromptFile(null);
+      setPendingUpgradeFiles(null);
+      if (pendingFiles) await handleFilesSelected(pendingFiles, plan);
+    } catch (error) {
+      setPlanCheckMessage(
+        error instanceof Error ? error.message : 'Could not verify your plan. Please try again.'
+      );
     } finally {
-      setIsReadingFiles(false);
-      setUploadProgress(INITIAL_PROGRESS);
+      setIsCheckingPlan(false);
     }
   };
 
@@ -223,7 +297,7 @@ export default function TransferCard() {
       return;
     }
 
-    const validation = validateTransferFiles(files);
+    const validation = validateTransferFiles(files, currentPlan);
     if (!validation.valid) {
       setErrorMessage(validation.error || 'Please select at least one file');
       return;
@@ -241,33 +315,27 @@ export default function TransferCard() {
     });
 
     try {
-      const data = await uploadTransferWithProgress(
+      const data = await uploadR2Transfer(
+        files.map((file) => file.sourceFile),
         {
-          files: files.map((f) => ({
-            id: f.id,
-            name: f.name,
-            size: f.size,
-            type: f.type,
-            contentBase64: f.bufferBase64 || '',
-          })),
           expiresIn,
           password: password.trim() ? password.trim() : undefined,
-        },
-        {
           signal: controller.signal,
-          onProgress: (state) => {
-            setUploadProgress(state);
-          },
+          onProgress: setUploadProgress,
         }
       );
 
       setCreatedTransferId(data.id);
-    } catch (err: any) {
-      if (err?.name === 'AbortError') {
+    } catch (err) {
+      if (err instanceof Error && err.name === 'AbortError') {
         setErrorMessage('Upload was cancelled.');
       } else {
         console.error('Transfer error:', err);
-        setErrorMessage(err?.message || 'An unexpected error occurred during transfer.');
+        setErrorMessage(
+          err instanceof Error
+            ? err.message
+            : 'An unexpected error occurred during transfer.'
+        );
       }
     } finally {
       abortControllerRef.current = null;
@@ -306,6 +374,12 @@ export default function TransferCard() {
     setCopiedLink(false);
     setToastMessage(null);
     setUploadProgress(INITIAL_PROGRESS);
+  };
+
+  const closeUpgradePrompt = () => {
+    setUpgradePromptFile(null);
+    setPendingUpgradeFiles(null);
+    setPlanCheckMessage(null);
   };
 
   return (
@@ -452,11 +526,19 @@ export default function TransferCard() {
                       <option value="1-week" className="bg-white text-[#161820]">
                         1 Week
                       </option>
-                      <option value="2-weeks" className="bg-white text-[#161820]">
-                        2 Weeks
+                      <option
+                        value="2-weeks"
+                        disabled={currentPlan === 'free'}
+                        className="bg-white text-[#161820]"
+                      >
+                        2 Weeks · Pro
                       </option>
-                      <option value="1-month" className="bg-white text-[#161820]">
-                        1 Month
+                      <option
+                        value="1-month"
+                        disabled={currentPlan === 'free'}
+                        className="bg-white text-[#161820]"
+                      >
+                        1 Month · Pro
                       </option>
                     </select>
                     <ChevronDown
@@ -511,7 +593,7 @@ export default function TransferCard() {
             </div>
 
             {/* Real-time Browser API Upload / File-Read Progress Bar */}
-            {(isTransferring || isReadingFiles) && (
+            {isTransferring && (
               <div className="mb-4">
                 <UploadProgressBar
                   percentage={uploadProgress.percentage}
@@ -538,8 +620,8 @@ export default function TransferCard() {
             >
               {isTransferring ? (
                 <span>Transfer in progress...</span>
-              ) : isReadingFiles ? (
-                <span>Preparing files...</span>
+              ) : isCheckingPlan ? (
+                <span>Checking your plan...</span>
               ) : files.length === 0 ? (
                 <>
                   <Plus className="w-4 h-4 stroke-[2.4] shrink-0" />
@@ -560,7 +642,11 @@ export default function TransferCard() {
       {upgradePromptFile && (
         <UpgradePromptModal
           fileName={upgradePromptFile.name}
-          onClose={() => setUpgradePromptFile(null)}
+          limitType={upgradePromptFile.limitType}
+          isCheckingPlan={isCheckingPlan}
+          planCheckMessage={planCheckMessage}
+          onCheckPlan={handleCheckPlan}
+          onClose={closeUpgradePrompt}
         />
       )}
 

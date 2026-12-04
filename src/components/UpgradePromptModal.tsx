@@ -1,17 +1,26 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
-import { Crown, X } from 'lucide-react';
+import Link from 'next/link';
+import { Crown, Loader2, X } from 'lucide-react';
 import { formatBytes } from '@/lib/formatters';
 import { MAX_FREE_FILE_SIZE_BYTES } from '@/lib/file-utils';
 
 interface UpgradePromptModalProps {
   fileName: string;
+  limitType: 'file' | 'transfer';
+  isCheckingPlan: boolean;
+  planCheckMessage: string | null;
+  onCheckPlan: () => void;
   onClose: () => void;
 }
 
 export default function UpgradePromptModal({
   fileName,
+  limitType,
+  isCheckingPlan,
+  planCheckMessage,
+  onCheckPlan,
   onClose,
 }: UpgradePromptModalProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -98,8 +107,9 @@ export default function UpgradePromptModal({
           id="upgrade-modal-description"
           className="mt-2 text-sm leading-relaxed text-[#555761]"
         >
-          Files over 3 GB require an upgraded plan. Upgrade to send larger files, or choose a file
-          that is 3 GB or smaller.
+          {limitType === 'file'
+            ? 'Files over 3 GB require an upgraded plan. Choose Pro to send files up to 20 GB.'
+            : 'This transfer is over the Free plan’s 5 GB total limit. Choose Pro to send up to 50 GB.'}
         </p>
 
         <div className="mt-5 rounded-xl border border-[#d4d4d8] bg-[#f7f7f8] px-4 py-3">
@@ -107,22 +117,55 @@ export default function UpgradePromptModal({
             {fileName}
           </p>
           <p className="mt-1 text-xs text-[#777982]">
-            File exceeds the current per-file limit of {formatBytes(MAX_FREE_FILE_SIZE_BYTES)}
+            {limitType === 'file'
+              ? `Free plan limit: ${formatBytes(MAX_FREE_FILE_SIZE_BYTES)} per file`
+              : 'Free plan limit: 5 GB per transfer'}
           </p>
         </div>
 
         <p className="mt-4 text-xs leading-relaxed text-[#777982]">
-          This file has not been added to your transfer.
+          Your selection is kept in this tab while you choose a plan.
         </p>
 
-        <button
-          type="button"
-          autoFocus
-          onClick={onClose}
-          className="mt-6 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#059669] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#047857] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2"
-        >
-          Got it
-        </button>
+        {planCheckMessage && (
+          <p role="status" className="mt-4 text-xs leading-relaxed text-[#555761]">
+            {planCheckMessage}
+          </p>
+        )}
+
+        <div className="mt-6 flex flex-col gap-2">
+          <Link
+            href="/plans"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#059669] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#047857] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2"
+          >
+            View plans
+          </Link>
+          <button
+            type="button"
+            autoFocus
+            disabled={isCheckingPlan}
+            onClick={onCheckPlan}
+            className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold text-[#047857] transition-colors hover:bg-[#059669]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669]/60 disabled:cursor-wait disabled:opacity-60"
+          >
+            {isCheckingPlan ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                Checking plan…
+              </>
+            ) : (
+              'I upgraded — continue'
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={onClose}
+            className="inline-flex h-9 w-full items-center justify-center rounded-xl text-sm font-medium text-[#777982] transition-colors hover:bg-[#f7f7f8] hover:text-[#161820] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669]/60"
+          >
+            Not now
+          </button>
+        </div>
       </div>
     </div>
   );
