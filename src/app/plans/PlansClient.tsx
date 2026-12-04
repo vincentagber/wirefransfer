@@ -251,8 +251,16 @@ export default function PlansClient({
           <Wallet className="h-4 w-4" aria-hidden="true" />
           {isStartingCheckout ? (
             'Processing…'
+          ) : oneTimePrice ? (
+            <>
+              Pay{' '}
+              <span className="font-bold">
+                {oneTimePrice.symbol}{oneTimePrice.amount.toLocaleString()}
+              </span>{' '}
+              once
+            </>
           ) : (
-            `Pay {oneTimePrice ? oneTimePrice.symbol + oneTimePrice.amount.toLocaleString() : '—'} once`
+            '—'
           )}
         </button>
         <p className="mt-5 text-[11px] leading-relaxed text-[#777982]">
