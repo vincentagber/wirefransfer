@@ -92,15 +92,15 @@ export default function FileDropzone({ onFilesSelected }: FileDropzoneProps) {
           )}
         </p>
 
-        <p className="text-xs text-[#002342] mt-1.5">
+        <p className="text-xs text-[#3a454f] mt-1.5">
           Any format
-          <span className="mx-1.5 text-[#d5d9db]" aria-hidden="true">·</span>
-          <span className="font-medium tabular-nums text-[#002342]">
+          <span className="mx-1.5 text-[#9aa5ab]" aria-hidden="true">·</span>
+          <span className="font-medium tabular-nums text-[#3a454f]">
             {formatBytes(MAX_FREE_FILE_SIZE_BYTES)}
           </span>{' '}
           per file
-          <span className="mx-1.5 text-[#d5d9db]" aria-hidden="true">·</span>
-          <span className="font-medium tabular-nums text-[#002342]">
+          <span className="mx-1.5 text-[#9aa5ab]" aria-hidden="true">·</span>
+          <span className="font-medium tabular-nums text-[#3a454f]">
             {formatBytes(MAX_TOTAL_SIZE_BYTES)}
           </span>{' '}
           per transfer

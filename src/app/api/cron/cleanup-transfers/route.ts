@@ -1,10 +1,6 @@
-import {
-  AbortMultipartUploadCommand,
-  DeleteObjectCommand,
-} from '@aws-sdk/client-s3';
 import { NextResponse } from 'next/server';
-import { getR2Bucket, getR2Client, isR2Configured } from '@/lib/r2';
-import { getStoredTransfer } from '@/lib/r2-transfer-store';
+import { removeObject } from '@/lib/supabase-storage';
+import { getStoredTransfer, isPersistentTransferStorageConfigured } from '@/lib/r2-transfer-store';
 import { createSupabaseAdminClient } from '@/lib/supabase/admin';
 
 export const runtime = 'nodejs';
@@ -17,8 +13,8 @@ export async function GET(request: Request) {
   if (request.headers.get('authorization') !== `Bearer ${secret}`) {
     return NextResponse.json({ error: 'Unauthorized.' }, { status: 401 });
   }
-  if (!isR2Configured()) {
-    return NextResponse.json({ error: 'R2 storage is not configured.' }, { status: 503 });
+  if (!isPersistentTransferStorageConfigured()) {
+    return NextResponse.json({ error: 'Storage is not configured.' }, { status: 503 });
   }
 
   try {
@@ -34,37 +30,17 @@ export async function GET(request: Request) {
       .limit(50);
     if (error) throw error;
 
-    const s3 = getR2Client();
-    const bucket = getR2Bucket();
     const transferIds = (expired ?? []).map((transfer) => transfer.id as string);
     for (const id of transferIds) {
       const stored = await getStoredTransfer(id);
       if (!stored) continue;
 
       for (const file of stored.files) {
-        if (file.multipart_upload_id) {
-          try {
-            await s3.send(
-              new AbortMultipartUploadCommand({
-                Bucket: bucket,
-                Key: file.object_key,
-                UploadId: file.multipart_upload_id,
-              })
-            );
-          } catch (error) {
-            if (
-              typeof error !== 'object' ||
-              error === null ||
-              !('name' in error) ||
-              error.name !== 'NoSuchUpload'
-            ) {
-              throw error;
-            }
-          }
+        try {
+          await removeObject(file.object_key);
+        } catch (error) {
+          console.error(`Failed to remove object ${file.object_key}:`, error);
         }
-        await s3.send(
-          new DeleteObjectCommand({ Bucket: bucket, Key: file.object_key })
-        );
       }
 
       const { error: deleteError } = await supabase

@@ -1,25 +1,14 @@
-import {
-  CompleteMultipartUploadCommand,
-  DeleteObjectCommand,
-  HeadObjectCommand,
-} from '@aws-sdk/client-s3';
 import { NextResponse } from 'next/server';
 import { calculateExpiryDate, formatExpiryLabel } from '@/lib/formatters';
 import { canManageUpload } from '@/lib/r2-upload-auth';
-import { getR2Bucket, getR2Client, R2_PART_SIZE_BYTES } from '@/lib/r2';
+import { objectExists } from '@/lib/supabase-storage';
 import { getStoredTransfer } from '@/lib/r2-transfer-store';
 import { createSupabaseAdminClient } from '@/lib/supabase/admin';
 
 export const runtime = 'nodejs';
 
-interface CompletedPartInput {
-  partNumber: number;
-  etag: string;
-}
-
 interface CompletedFileInput {
   id: string;
-  parts: CompletedPartInput[];
 }
 
 interface RouteContext {
@@ -35,32 +24,11 @@ function parseCompletedFiles(value: unknown): CompletedFileInput[] | null {
       typeof entry !== 'object' ||
       entry === null ||
       !('id' in entry) ||
-      typeof entry.id !== 'string' ||
-      !('parts' in entry) ||
-      !Array.isArray(entry.parts)
+      typeof entry.id !== 'string'
     ) {
       return null;
     }
-
-    const parts: CompletedPartInput[] = [];
-    for (const part of entry.parts) {
-      if (
-        typeof part !== 'object' ||
-        part === null ||
-        !('partNumber' in part) ||
-        typeof part.partNumber !== 'number' ||
-        !Number.isInteger(part.partNumber) ||
-        part.partNumber < 1 ||
-        !('etag' in part) ||
-        typeof part.etag !== 'string' ||
-        part.etag.length === 0 ||
-        part.etag.length > 256
-      ) {
-        return null;
-      }
-      parts.push({ partNumber: part.partNumber, etag: part.etag });
-    }
-    files.push({ id: entry.id, parts });
+    files.push({ id: entry.id });
   }
 
   return files;
@@ -87,66 +55,27 @@ export async function POST(request: Request, { params }: RouteContext) {
       return NextResponse.json({ error: 'Invalid completion request.' }, { status: 400 });
     }
 
-    const multipartFiles = stored.files.filter((file) => file.size > 0);
+    const uploadFiles = stored.files.filter((file) => file.size > 0);
     if (
-      files.length !== multipartFiles.length ||
-      multipartFiles.some((file) => !files.some((input) => input.id === file.id))
+      files.length !== uploadFiles.length ||
+      uploadFiles.some((file) => !files.some((input) => input.id === file.id))
     ) {
       return NextResponse.json({ error: 'One or more file uploads are incomplete.' }, { status: 400 });
     }
 
-    const bucket = getR2Bucket();
-    const s3 = getR2Client();
     const supabase = createSupabaseAdminClient();
-    for (const file of multipartFiles.filter((candidate) => candidate.status === 'uploading')) {
-      const input = files.find((candidate) => candidate.id === file.id);
-      if (!input || !file.multipart_upload_id) {
-        return NextResponse.json({ error: 'File upload was not found.' }, { status: 404 });
-      }
-
-      const expectedPartCount = Math.ceil(file.size / R2_PART_SIZE_BYTES);
-      const partNumbers = new Set(input.parts.map((part) => part.partNumber));
-      if (
-        input.parts.length !== expectedPartCount ||
-        partNumbers.size !== expectedPartCount ||
-        input.parts.some((part, index) => part.partNumber !== index + 1)
-      ) {
-        return NextResponse.json({ error: 'One or more file parts are missing.' }, { status: 400 });
-      }
-
-      await s3.send(
-        new CompleteMultipartUploadCommand({
-          Bucket: bucket,
-          Key: file.object_key,
-          UploadId: file.multipart_upload_id,
-          MultipartUpload: {
-            Parts: input.parts.map((part) => ({
-              PartNumber: part.partNumber,
-              ETag: part.etag,
-            })),
-          },
-        })
-      );
-
-      const { ContentLength } = await s3.send(
-        new HeadObjectCommand({ Bucket: bucket, Key: file.object_key })
-      );
-      if (ContentLength !== file.size) {
-        await s3.send(new DeleteObjectCommand({ Bucket: bucket, Key: file.object_key }));
-        const { error: transferError } = await supabase
-          .from('transfers')
-          .update({ status: 'expired' })
-          .eq('id', params.id);
-        if (transferError) throw transferError;
+    for (const file of uploadFiles.filter((candidate) => candidate.status === 'uploading')) {
+      const exists = await objectExists(file.object_key);
+      if (!exists) {
         return NextResponse.json(
-          { error: 'Uploaded file size does not match the selected file.' },
-          { status: 400 }
+          { error: 'File upload was not found in storage.' },
+          { status: 404 }
         );
       }
 
       const { error } = await supabase
         .from('transfer_files')
-        .update({ status: 'complete', multipart_upload_id: null })
+        .update({ status: 'complete' })
         .eq('id', file.id);
       if (error) throw error;
     }

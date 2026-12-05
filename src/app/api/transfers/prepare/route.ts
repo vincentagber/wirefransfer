@@ -1,14 +1,9 @@
-import {
-  AbortMultipartUploadCommand,
-  CreateMultipartUploadCommand,
-  DeleteObjectCommand,
-  PutObjectCommand,
-} from '@aws-sdk/client-s3';
 import { NextResponse } from 'next/server';
 import { calculateExpiryDate } from '@/lib/formatters';
 import { validateTransferFiles } from '@/lib/file-utils';
 import { getPlanForUser } from '@/lib/billing';
-import { createUploadToken, createTransferFileId, createTransferId, getR2Bucket, getR2Client, hashUploadToken, isR2Configured, R2_MAX_PARTS, R2_PART_SIZE_BYTES } from '@/lib/r2';
+import { createUploadToken, createTransferFileId, createTransferId, hashUploadToken } from '@/lib/r2';
+import { isSupabaseStorageConfigured, createSignedUploadUrl } from '@/lib/supabase-storage';
 import { createSupabaseAdminClient } from '@/lib/supabase/admin';
 import { getAuthenticatedUser } from '@/lib/supabase/server';
 import { hashPassword } from '@/lib/crypto';
@@ -60,7 +55,7 @@ function parseUploadFiles(value: unknown): UploadFileInput[] | null {
 
 export async function POST(request: Request) {
   try {
-    if (!isR2Configured()) {
+    if (!isSupabaseStorageConfigured()) {
       return NextResponse.json({ error: 'Large-file storage is not configured.' }, { status: 503 });
     }
 
@@ -102,10 +97,6 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Longer transfer expiration requires Pro.' }, { status: 403 });
     }
 
-    if (files.some((file) => Math.ceil(file.size / R2_PART_SIZE_BYTES) > R2_MAX_PARTS)) {
-      return NextResponse.json({ error: 'A file is too large to upload.' }, { status: 400 });
-    }
-
     const id = createTransferId();
     const expiresAt = calculateExpiryDate(expiryOption).toISOString();
     const uploadToken = createUploadToken();
@@ -126,74 +117,32 @@ export async function POST(request: Request) {
     });
     if (transferError) throw transferError;
 
-    const bucket = getR2Bucket();
-    const s3 = getR2Client();
     const uploadFiles = [];
     for (const file of files) {
       const fileId = createTransferFileId();
       const objectKey = `${id}/${fileId}`;
 
-      if (file.size === 0) {
-        await s3.send(
-          new PutObjectCommand({
-            Bucket: bucket,
-            Key: objectKey,
-            Body: new Uint8Array(),
-            ContentType: file.type,
-          })
-        );
-        const { error } = await supabase.from('transfer_files').insert({
-          id: fileId,
-          transfer_id: id,
-          object_key: objectKey,
-          multipart_upload_id: null,
-          name: file.name,
-          size: file.size,
-          content_type: file.type,
-          status: 'complete',
-        });
-        if (error) {
-          await s3.send(new DeleteObjectCommand({ Bucket: bucket, Key: objectKey }));
-          throw error;
-        }
-        uploadFiles.push({
-          id: fileId,
-          name: file.name,
-          size: file.size,
-          type: file.type,
-          partCount: 0,
-        });
-        continue;
-      }
+      const { url: uploadUrl } = await createSignedUploadUrl(objectKey);
 
-      const multipart = await s3.send(
-        new CreateMultipartUploadCommand({
-          Bucket: bucket,
-          Key: objectKey,
-          ContentType: file.type,
-        })
-      );
-      if (!multipart.UploadId) throw new Error('R2 did not return a multipart upload ID.');
-
+      const status = file.size === 0 ? 'complete' : 'uploading';
       const { error } = await supabase.from('transfer_files').insert({
         id: fileId,
         transfer_id: id,
         object_key: objectKey,
-        multipart_upload_id: multipart.UploadId,
+        multipart_upload_id: null,
         name: file.name,
         size: file.size,
         content_type: file.type,
-        status: 'uploading',
+        status,
       });
-      if (error) {
-        await s3.send(
-          new AbortMultipartUploadCommand({
-            Bucket: bucket,
-            Key: objectKey,
-            UploadId: multipart.UploadId,
-          })
-        );
-        throw error;
+      if (error) throw error;
+
+      if (file.size === 0) {
+        await fetch(uploadUrl, {
+          method: 'PUT',
+          body: new Uint8Array(),
+          headers: { 'Content-Type': file.type },
+        });
       }
 
       uploadFiles.push({
@@ -201,14 +150,13 @@ export async function POST(request: Request) {
         name: file.name,
         size: file.size,
         type: file.type,
-        partCount: Math.ceil(file.size / R2_PART_SIZE_BYTES),
+        uploadUrl,
       });
     }
 
     return NextResponse.json({
       id,
       files: uploadFiles,
-      partSizeBytes: R2_PART_SIZE_BYTES,
       uploadToken,
     });
   } catch (error) {

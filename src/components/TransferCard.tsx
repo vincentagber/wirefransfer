@@ -32,28 +32,28 @@ import { PLANS } from '@/lib/plans';
 const DEMO_FILES: FileItemMeta[] = [
   {
     id: 'demo_1',
-    name: 'Timesheet_Export_Yusuf_Odukoya_2026-08-20_20-14-12.xlsx',
+    name: 'WireTransfer_Timesheet_Export_2026-08-20_20-14-12.xlsx',
     size: 19660, // 19.2 KB
     type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
     bufferBase64: 'U0FNUExFX0VYQ0VM',
   },
   {
     id: 'demo_2',
-    name: 'Timesheet_Export_Yusuf_Odukoya_2026-08-20_20-14-12.pdf',
+    name: 'WireTransfer_Timesheet_Export_2026-08-20_20-14-12.pdf',
     size: 16691, // 16.3 KB
     type: 'application/pdf',
     bufferBase64: 'U0FNUExFX1BERg==',
   },
   {
     id: 'demo_3',
-    name: 'Business Plan- 100 Crosses Travel.docx',
+    name: 'WireTransfer_Business_Plan_100_Crosses_Travel.docx',
     size: 57344, // 56.0 KB
     type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
     bufferBase64: 'U0FNUExFX0RPQ1g=',
   },
   {
     id: 'demo_4',
-    name: '5969020.svg',
+    name: 'WireTransfer_5969020.svg',
     size: 572, // 572 B
     type: 'image/svg+xml',
     bufferBase64:

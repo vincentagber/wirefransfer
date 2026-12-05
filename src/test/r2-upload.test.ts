@@ -8,13 +8,13 @@ function jsonResponse(body: unknown) {
   };
 }
 
-describe('R2 multipart upload', () => {
+describe('Supabase signed URL upload', () => {
   afterEach(() => {
     vi.unstubAllGlobals();
   });
 
-  it('uploads file slices directly and completes with signed part receipts', async () => {
-    const partSizes: number[] = [];
+  it('uploads whole file via signed URL and completes', async () => {
+    const uploadedBytes: number[] = [];
     const uploadTokens: string[] = [];
     let completionPayload: unknown;
 
@@ -32,13 +32,9 @@ describe('R2 multipart upload', () => {
         this.listeners.set(type, listeners);
       }
 
-      getResponseHeader(name: string) {
-        return name === 'ETag' ? `"etag-${this.body?.size}"` : null;
-      }
-
       send(body: Blob) {
         this.body = body;
-        partSizes.push(body.size);
+        uploadedBytes.push(body.size);
         this.listeners.get('load')?.forEach((callback) => callback());
       }
     }
@@ -51,17 +47,16 @@ describe('R2 multipart upload', () => {
       if (input === '/api/transfers/prepare') {
         return jsonResponse({
           id: 'wt_example',
-          partSizeBytes: 2,
           uploadToken: 'upload-secret',
-          files: [{ id: 'file_example', name: 'sample.bin', size: 5, type: 'application/octet-stream', partCount: 3 }],
-        });
-      }
-      if (input.endsWith('/sign')) {
-        return jsonResponse({
-          parts: body.partNumbers.map((partNumber: number) => ({
-            partNumber,
-            url: `https://r2.example/part/${partNumber}`,
-          })),
+          files: [
+            {
+              id: 'file_example',
+              name: 'sample.bin',
+              size: 5,
+              type: 'application/octet-stream',
+              uploadUrl: 'https://supabase.example/upload/file_example',
+            },
+          ],
         });
       }
       if (input.endsWith('/complete')) {
@@ -87,19 +82,10 @@ describe('R2 multipart upload', () => {
     });
 
     expect(result.id).toBe('wt_example');
-    expect(partSizes.sort((a, b) => a - b)).toEqual([1, 2, 2]);
-    expect(uploadTokens).toEqual(['upload-secret', 'upload-secret']);
+    expect(uploadedBytes).toEqual([5]);
+    expect(uploadTokens).toEqual(['upload-secret']);
     expect(completionPayload).toEqual({
-      files: [
-        {
-          id: 'file_example',
-          parts: [
-            { partNumber: 1, etag: '"etag-2"' },
-            { partNumber: 2, etag: '"etag-2"' },
-            { partNumber: 3, etag: '"etag-1"' },
-          ],
-        },
-      ],
+      files: [{ id: 'file_example' }],
     });
   });
 });

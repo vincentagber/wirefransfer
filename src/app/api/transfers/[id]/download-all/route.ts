@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getAllTransferFiles, checkTransferPassword, getTransferMetadata } from '@/lib/storage';
 import JSZip from 'jszip';
 import { getStoredTransfer, isPersistentTransferStorageConfigured } from '@/lib/r2-transfer-store';
+import { createSignedDownloadUrl } from '@/lib/supabase-storage';
+import { verifyPassword } from '@/lib/crypto';
+import { createSupabaseAdminClient } from '@/lib/supabase/admin';
 
 interface Params {
   params: {
@@ -15,38 +17,74 @@ export async function GET(req: NextRequest, { params }: Params) {
     const searchParams = req.nextUrl.searchParams;
     const password = searchParams.get('pwd') || undefined;
 
-    if (isPersistentTransferStorageConfigured()) {
-      const stored = await getStoredTransfer(id);
-      if (stored) {
-        return NextResponse.json(
-          { error: 'Download files individually for this large-file transfer.' },
-          { status: 501 }
-        );
-      }
-    }
-
-    // Verify password
-    const pwdCheck = await checkTransferPassword(id, password);
-    if (!pwdCheck.valid) {
+    if (!isPersistentTransferStorageConfigured()) {
       return NextResponse.json(
-        { error: pwdCheck.error || 'Password required or incorrect' },
-        { status: 401 }
+        { error: 'Storage is not configured.' },
+        { status: 503 }
       );
     }
 
-    const files = getAllTransferFiles(id);
-    if (!files || files.length === 0) {
+    const stored = await getStoredTransfer(id);
+    if (!stored) {
       return NextResponse.json(
-        { error: 'Transfer not found, empty, or expired' },
+        { error: 'Transfer not found.' },
         { status: 404 }
       );
     }
 
-    // Create ZIP using JSZip
+    if (stored.transfer.status !== 'complete') {
+      return NextResponse.json(
+        { error: 'Transfer is not ready yet.' },
+        { status: 409 }
+      );
+    }
+
+    if (new Date(stored.transfer.expires_at).getTime() < Date.now()) {
+      return NextResponse.json(
+        { error: 'Transfer has expired.' },
+        { status: 410 }
+      );
+    }
+
+    if (
+      stored.transfer.password_hash &&
+      (!password || !(await verifyPassword(password, stored.transfer.password_hash)))
+    ) {
+      return NextResponse.json(
+        { error: 'Password required or incorrect.' },
+        { status: 401 }
+      );
+    }
+
+    const completeFiles = stored.files.filter((file) => file.status === 'complete');
+    if (completeFiles.length === 0) {
+      return NextResponse.json(
+        { error: 'No files available for download.' },
+        { status: 404 }
+      );
+    }
+
+    const supabase = createSupabaseAdminClient();
+    const { data: counted, error: countError } = await supabase.rpc(
+      'record_transfer_download',
+      { p_transfer_id: id }
+    );
+    if (countError) throw countError;
+    if (!counted) {
+      return NextResponse.json({ error: 'Transfer has expired.' }, { status: 410 });
+    }
+
     const zip = new JSZip();
 
-    for (const file of files) {
-      zip.file(file.name, file.buffer);
+    for (const file of completeFiles) {
+      const downloadUrl = await createSignedDownloadUrl(file.object_key, 15 * 60);
+      const fileResponse = await fetch(downloadUrl);
+      if (!fileResponse.ok) {
+        console.error(`Failed to fetch ${file.name}: HTTP ${fileResponse.status}`);
+        continue;
+      }
+      const fileBuffer = await fileResponse.arrayBuffer();
+      zip.file(file.name, fileBuffer);
     }
 
     const zipBuffer = await zip.generateAsync({
@@ -73,4 +111,3 @@ export async function GET(req: NextRequest, { params }: Params) {
     );
   }
 }
-

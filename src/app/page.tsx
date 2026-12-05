@@ -134,7 +134,7 @@ export default function HomePage() {
       <section
         id="features"
         aria-labelledby="features-title"
-        className="mx-auto mt-20 max-w-5xl scroll-mt-24 rounded-[1.75rem] border border-[#d9cdbf] bg-[#e1d7ca] p-6 sm:p-8 lg:p-10"
+        className="mx-auto mt-20 max-w-5xl scroll-mt-24 rounded-[1.75rem] border border-[#f7f5f0] bg-[#f7f5f0] p-6 sm:p-8 lg:p-10"
       >
         <header className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(15rem,0.7fr)] md:items-end md:gap-8">
           <div>
@@ -153,11 +153,11 @@ export default function HomePage() {
           </p>
         </header>
 
-        <div className="mt-7 grid divide-y divide-[#d9cdbf] border-y border-[#d9cdbf] md:grid-cols-3 md:divide-x md:divide-y-0">
+        <div className="mt-7 grid divide-y divide-[#f7f5f0] border-y border-[#f7f5f0] md:grid-cols-3 md:divide-x md:divide-y-0">
           <article className="py-5 md:pr-6 md:py-6">
-            <Files className="mb-4 h-5 w-5 text-[#0073b9]" aria-hidden="true" />
-            <h3 className="text-sm font-semibold text-[#002342]">File and transfer limits</h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#002342]">
+            <Files className="mb-4 h-5 w-5 text-[#1a5f8a]" aria-hidden="true" />
+            <h3 className="text-sm font-semibold text-[#2d3748]">File and transfer limits</h3>
+            <p className="mt-2 text-sm leading-relaxed text-[#4a5563]">
               Free: {formatBytes(PLANS.free.maxFileSizeBytes)} per file,{' '}
               {formatBytes(PLANS.free.maxTransferSizeBytes)} per transfer. Pro:{' '}
               {formatBytes(PLANS.pro.maxFileSizeBytes)} per file,{' '}
@@ -165,17 +165,17 @@ export default function HomePage() {
             </p>
           </article>
           <article className="py-5 md:px-6 md:py-6">
-            <Clock3 className="mb-4 h-5 w-5 text-[#0073b9]" aria-hidden="true" />
-            <h3 className="text-sm font-semibold text-[#002342]">A clear expiry</h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#002342]">
+            <Clock3 className="mb-4 h-5 w-5 text-[#1a5f8a]" aria-hidden="true" />
+            <h3 className="text-sm font-semibold text-[#2d3748]">A clear expiry</h3>
+            <p className="mt-2 text-sm leading-relaxed text-[#4a5563]">
               Free links last up to {PLANS.free.expiryDays} days. Pro lets you choose up to{' '}
               {PLANS.pro.expiryDays} days.
             </p>
           </article>
           <article className="py-5 md:pl-6 md:py-6">
-            <LockKeyhole className="mb-4 h-5 w-5 text-[#0073b9]" aria-hidden="true" />
-            <h3 className="text-sm font-semibold text-[#002342]">Optional password protection</h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#002342]">
+            <LockKeyhole className="mb-4 h-5 w-5 text-[#1a5f8a]" aria-hidden="true" />
+            <h3 className="text-sm font-semibold text-[#2d3748]">Optional password protection</h3>
+            <p className="mt-2 text-sm leading-relaxed text-[#4a5563]">
               Add a password that recipients enter before opening the transfer.
             </p>
           </article>
